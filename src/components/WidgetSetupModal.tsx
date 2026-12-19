@@ -20,6 +20,7 @@ import { CalendarEvent, Category, ShoppingItem, TodoItem, UserAccount } from '..
 import { resolveModuleWorkspaceKey, sanitizeFirestoreId } from '../utils/cloudHouseholdSync';
 import { getTodayDateString, getOffsetDateString, INITIAL_CATEGORIES } from '../data/initialData';
 import { classifySwedishGrocery } from '../utils/swedishGrocerySorter';
+import { ScallopedBadge } from './ExpressiveShapes';
 
 interface WidgetSetupModalProps {
   open: boolean;
@@ -325,38 +326,54 @@ Script.complete();`;
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-[32px] bg-[#F6FBF7] border border-[#CDE0D4] shadow-2xl overflow-hidden"
+        className="m3-modal-panel w-full max-w-3xl max-h-[90vh] flex flex-col rounded-[28px] overflow-hidden"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-[#DCEAE1] bg-[#F6FBF7] shrink-0">
+        <div
+          className="flex items-center justify-between px-5 sm:px-6 py-4 border-b shrink-0"
+          style={{ borderColor: 'var(--m3-card-border)' }}
+        >
           <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[20px] bg-[#242942] text-white shadow-xs">
-              <LayoutGrid className="h-5 w-5" />
-            </div>
+            <ScallopedBadge color="var(--m3-scallop-calendar)" size={46}>
+              <LayoutGrid className="h-5 w-5 text-white" />
+            </ScallopedBadge>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base sm:text-lg font-extrabold text-[#141E18]">
+                <h3 className="font-display text-base sm:text-lg font-extrabold text-[var(--m3-text)]">
                   Hemskärms-widgets & Wear OS
                 </h3>
-                <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-[#E8ECF4] px-2.5 py-0.5 text-[10px] font-extrabold text-[#242942]">
+                <span
+                  className="hidden sm:inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold"
+                  style={{
+                    backgroundColor: 'var(--m3-cta-tonal-bg)',
+                    color: 'var(--m3-cta-tonal-text)',
+                  }}
+                >
                   <Sparkles className="h-3 w-3" /> Google Calendar & Tasks Stil
                 </span>
               </div>
-              <p className="text-xs text-[#54685C]">
+              <p className="text-xs text-[var(--m3-text-muted)]">
                 Kalenderschema + Google Tasks-stil för Inköpslista & Att göra
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-[#38493F] hover:bg-[#D8F3E3]"
+            className="m3-pill-secondary flex h-9 w-9 items-center justify-center rounded-full"
+            aria-label="Stäng"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4.5 w-4.5" />
           </button>
         </div>
 
         {/* Section Switcher */}
-        <div className="px-5 sm:px-6 pt-3 pb-2 bg-[#F6FBF7] border-b border-[#DCEAE1] flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+        <div
+          className="px-5 sm:px-6 py-3 border-b flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0"
+          style={{
+            borderColor: 'var(--m3-card-border)',
+            backgroundColor: 'var(--m3-surface-soft)',
+          }}
+        >
           {(
             [
               { id: 'm3-live', label: 'Widgets (Live)', icon: Sparkles },
@@ -372,10 +389,8 @@ Script.complete();`;
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveSection(tab.id)}
-                className={`min-h-[38px] rounded-2xl px-3.5 py-1.5 text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap transition-all ${
-                  active
-                    ? 'bg-[#242942] text-white shadow-xs'
-                    : 'bg-white border border-[#CDE0D4] text-[#2E4035] hover:bg-[#E4F3EA]'
+                className={`min-h-[38px] rounded-full px-4 py-1.5 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap transition-all ${
+                  active ? 'm3-pill-primary' : 'm3-pill-secondary'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -385,19 +400,19 @@ Script.complete();`;
           })}
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5 text-sm text-[#2E4035]">
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5 text-sm text-[var(--m3-text)]">
           {activeSection === 'm3-live' && (
             <>
               {/* Live Interactive Preview Grid */}
               <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#54685C]">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--m3-text-muted)]">
                     Interaktiva Widgets — Google Calendar & Google Tasks Design
                   </span>
                   <button
                     type="button"
                     onClick={() => openFloatingPwaWidget('all')}
-                    className="rounded-full bg-[#242942] text-white px-3 py-1 text-[11px] font-extrabold flex items-center gap-1.5 hover:bg-[#191D30] transition-colors"
+                    className="m3-pill-primary rounded-full px-3.5 py-1.5 text-[11px] font-bold flex items-center gap-1.5"
                   >
                     <ExternalLink className="h-3 w-3" />
                     <span>Öppna alla 3 som flytande widget</span>
@@ -731,20 +746,32 @@ Script.complete();`;
               </div>
 
               {/* Native Android Widgets Card */}
-              <div className="rounded-3xl bg-white border border-[#DCEAE1] p-4 space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 font-extrabold text-[#183D2C]">
-                    <Smartphone className="h-4 w-4 shrink-0" />
+              <div className="m3-tactile-card rounded-[24px] p-4.5 space-y-3">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div className="flex items-center gap-2 font-display font-extrabold text-[var(--m3-text)]">
+                    <Smartphone className="h-4 w-4 text-[var(--m3-primary)] shrink-0" />
                     <span>Android Hemskärms-widgets (Google Calendar & Google Tasks Stil)</span>
                   </div>
-                  <span className="rounded-full bg-[#E8ECF4] px-2.5 py-0.5 text-[10px] font-bold text-[#242942]">
+                  <span
+                    className="rounded-full px-2.5 py-0.5 text-[10px] font-bold"
+                    style={{
+                      backgroundColor: 'var(--m3-cta-tonal-bg)',
+                      color: 'var(--m3-cta-tonal-text)',
+                    }}
+                  >
                     Dag-gruppering + Cirkel-avbockning
                   </span>
                 </div>
-                <p className="text-xs leading-relaxed text-[#4E6357]">
+                <p className="text-xs leading-relaxed text-[var(--m3-text-muted)]">
                   <strong>Kalender-widgeten</strong> visar nu månadens namn överst, grupperar händelser per dag med veckodag och datum till vänster (med mörk cirkel för idag) och färgkodade händelsekort till höger. <strong>Inköpslista-</strong> och <strong>Att göra-widgetarna</strong> har fått samma rena design som <strong>Google Tasks</strong> med runda avbockningsringar till vänster och <strong>+</strong>-knapp uppe i hörnet för att lägga till varor eller uppgifter direkt på hemskärmen!
                 </p>
-                <div className="rounded-2xl bg-[#E4F3EA] p-3 text-xs text-[#183D2C]">
+                <div
+                  className="rounded-[18px] p-3 text-xs"
+                  style={{
+                    backgroundColor: 'var(--m3-cta-tonal-bg)',
+                    color: 'var(--m3-cta-tonal-text)',
+                  }}
+                >
                   <strong>Lägg till på Android:</strong> Håll fingret intryckt på hemskärmen → välj <strong>Widgets</strong> → skrolla till <strong>Hem</strong> och dra ut Inköpslista, Kalender eller Att göra!
                 </div>
                 <button
@@ -754,16 +781,16 @@ Script.complete();`;
                     setAndroidSynced(true);
                     setTimeout(() => setAndroidSynced(false), 2000);
                   }}
-                  className="w-full min-h-[42px] rounded-2xl bg-[#183D2C] px-4 py-2 text-xs font-bold text-white hover:bg-[#0F291E] flex items-center justify-center gap-2"
+                  className="m3-pill-primary w-full min-h-[44px] rounded-full px-5 py-2 text-xs font-bold flex items-center justify-center gap-2"
                 >
                   {androidSynced ? (
                     <>
-                      <Check className="h-4 w-4 text-[#A6F2C6]" />
+                      <Check className="h-4 w-4" />
                       <span>Android-widgets uppdaterade!</span>
                     </>
                   ) : (
                     <>
-                      <RefreshCw className="h-4 w-4 text-[#A6F2C6]" />
+                      <RefreshCw className="h-4 w-4" />
                       <span>Synka & uppdatera Android-widgets nu</span>
                     </>
                   )}
@@ -774,17 +801,23 @@ Script.complete();`;
 
           {activeSection === 'pwa-chromeos' && (
             <div className="space-y-4">
-              <div className="rounded-3xl bg-white border border-[#DCEAE1] p-4 space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 font-extrabold text-[#183D2C]">
-                    <Laptop className="h-4 w-4 shrink-0" />
+              <div className="m3-tactile-card rounded-[24px] p-4.5 space-y-3">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div className="flex items-center gap-2 font-display font-extrabold text-[var(--m3-text)]">
+                    <Laptop className="h-4 w-4 text-[var(--m3-primary)] shrink-0" />
                     <span>PWA Widgets för hemmahosf.web.app & Googlebook OS</span>
                   </div>
-                  <span className="rounded-full bg-[#D8F3E3] px-2.5 py-0.5 text-[10px] font-bold text-[#183D2C]">
+                  <span
+                    className="rounded-full px-2.5 py-0.5 text-[10px] font-bold"
+                    style={{
+                      backgroundColor: 'var(--m3-cta-tonal-bg)',
+                      color: 'var(--m3-cta-tonal-text)',
+                    }}
+                  >
                     Fungerar direkt
                   </span>
                 </div>
-                <p className="text-xs leading-relaxed text-[#4E6357]">
+                <p className="text-xs leading-relaxed text-[var(--m3-text-muted)]">
                   På <strong>hemmahosf.web.app</strong> (och på <strong>Googlebook OS / Chromebook</strong>, PC, Mac och mobil) har vi byggt in ett dedikerat <strong>Material 3 Expressive Widget-läge</strong> där du både kan bocka av varor/uppgifter och lägga till nya direkt i ett kompakt widget-fönster:
                 </p>
 
@@ -792,60 +825,66 @@ Script.complete();`;
                   <button
                     type="button"
                     onClick={() => openFloatingPwaWidget('shopping')}
-                    className="min-h-[44px] rounded-2xl bg-[#183D2C] text-white px-4 py-2.5 text-xs font-extrabold flex items-center justify-between hover:bg-[#0F291E] transition-colors"
+                    className="m3-pill-primary min-h-[44px] rounded-full px-5 py-2.5 text-xs font-bold flex items-center justify-between"
                   >
                     <span className="flex items-center gap-2">
-                      <ShoppingCart className="h-4 w-4 text-[#A6F2C6]" />
+                      <ShoppingCart className="h-4 w-4" />
                       <span>Widget: Inköpslista</span>
                     </span>
-                    <ExternalLink className="h-3.5 w-3.5 text-[#A6F2C6]" />
+                    <ExternalLink className="h-3.5 w-3.5 opacity-80" />
                   </button>
 
                   <button
                     type="button"
                     onClick={() => openFloatingPwaWidget('calendar')}
-                    className="min-h-[44px] rounded-2xl bg-[#183D2C] text-white px-4 py-2.5 text-xs font-extrabold flex items-center justify-between hover:bg-[#0F291E] transition-colors"
+                    className="m3-pill-primary min-h-[44px] rounded-full px-5 py-2.5 text-xs font-bold flex items-center justify-between"
                   >
                     <span className="flex items-center gap-2">
-                      <CalendarIcon className="h-4 w-4 text-[#A6F2C6]" />
+                      <CalendarIcon className="h-4 w-4" />
                       <span>Widget: Kalender</span>
                     </span>
-                    <ExternalLink className="h-3.5 w-3.5 text-[#A6F2C6]" />
+                    <ExternalLink className="h-3.5 w-3.5 opacity-80" />
                   </button>
 
                   <button
                     type="button"
                     onClick={() => openFloatingPwaWidget('todo')}
-                    className="min-h-[44px] rounded-2xl bg-[#183D2C] text-white px-4 py-2.5 text-xs font-extrabold flex items-center justify-between hover:bg-[#0F291E] transition-colors"
+                    className="m3-pill-primary min-h-[44px] rounded-full px-5 py-2.5 text-xs font-bold flex items-center justify-between"
                   >
                     <span className="flex items-center gap-2">
-                      <CheckSquare className="h-4 w-4 text-[#A6F2C6]" />
+                      <CheckSquare className="h-4 w-4" />
                       <span>Widget: Att göra</span>
                     </span>
-                    <ExternalLink className="h-3.5 w-3.5 text-[#A6F2C6]" />
+                    <ExternalLink className="h-3.5 w-3.5 opacity-80" />
                   </button>
 
                   <button
                     type="button"
                     onClick={() => openFloatingPwaWidget('all')}
-                    className="min-h-[44px] rounded-2xl bg-[#E4F3EA] border border-[#CDE0D4] text-[#183D2C] px-4 py-2.5 text-xs font-extrabold flex items-center justify-between hover:bg-[#D8F3E3] transition-colors"
+                    className="m3-tonal-pill-cta min-h-[44px] rounded-full px-5 py-2.5 text-xs font-bold flex items-center justify-between"
                   >
                     <span className="flex items-center gap-2">
-                      <LayoutGrid className="h-4 w-4 text-[#183D2C]" />
+                      <LayoutGrid className="h-4 w-4" />
                       <span>Samlad Multi-Widget (Alla 3)</span>
                     </span>
-                    <ExternalLink className="h-3.5 w-3.5 text-[#183D2C]" />
+                    <ExternalLink className="h-3.5 w-3.5" />
                   </button>
                 </div>
 
-                <div className="rounded-2xl bg-[#E4F3EA] p-3.5 text-xs text-[#183D2C] space-y-1.5">
+                <div
+                  className="rounded-[18px] p-3.5 text-xs space-y-1.5"
+                  style={{
+                    backgroundColor: 'var(--m3-cta-tonal-bg)',
+                    color: 'var(--m3-cta-tonal-text)',
+                  }}
+                >
                   <div className="font-extrabold">Tips för PWA (hemmahosf.web.app) & Googlebook OS:</div>
                   <ul className="space-y-1 pl-1">
                     <li>
                       • <strong>Hemskärms-genvägar (PWA):</strong> Håll fingret intryckt (eller högerklicka på Googlebook OS) på den installerade <strong>Hem</strong>-ikonen → dra ut <em>Widget: Inköpslista</em>, <em>Widget: Kalender</em> eller <em>Widget: Att göra</em> som egna widgets på hemskärmen!
                     </li>
                     <li>
-                      • <strong> Kortkommandon på Googlebook OS:</strong> Tryck <code className="rounded bg-white px-1.5 py-0.5 font-mono font-bold">Alt + 1..8</code> för att växla sida direkt eller <code className="rounded bg-white px-1.5 py-0.5 font-mono font-bold">Alt + W</code> för att öppna Widgets.
+                      • <strong>Kortkommandon på Googlebook OS:</strong> Tryck <code className="rounded bg-white/80 px-1.5 py-0.5 font-mono font-bold">Alt + 1..8</code> för att växla sida direkt eller <code className="rounded bg-white/80 px-1.5 py-0.5 font-mono font-bold">Alt + W</code> för att öppna Widgets.
                     </li>
                   </ul>
                 </div>
@@ -854,20 +893,26 @@ Script.complete();`;
           )}
 
           {activeSection === 'ios' && (
-            <div className="rounded-3xl bg-white border border-[#DCEAE1] p-4 space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 font-extrabold text-[#183D2C]">
-                  <Apple className="h-4 w-4 shrink-0" />
+            <div className="m3-tactile-card rounded-[24px] p-4.5 space-y-3">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-2 font-display font-extrabold text-[var(--m3-text)]">
+                  <Apple className="h-4 w-4 text-[var(--m3-primary)] shrink-0" />
                   <span>iOS & Android Scriptable Widgets (Realtid mot Molnet)</span>
                 </div>
-                <span className="rounded-full bg-[#D8F3E3] px-2.5 py-0.5 text-[10px] font-bold text-[#183D2C]">
+                <span
+                  className="rounded-full px-2.5 py-0.5 text-[10px] font-bold"
+                  style={{
+                    backgroundColor: 'var(--m3-cta-tonal-bg)',
+                    color: 'var(--m3-cta-tonal-text)',
+                  }}
+                >
                   Uppdaterad med live-synk
                 </span>
               </div>
-              <p className="text-xs leading-relaxed text-[#4E6357]">
+              <p className="text-xs leading-relaxed text-[var(--m3-text-muted)]">
                 Nu är skripten kopplade direkt till er gemensamma databas i molnet (<strong>{getWorkspaceDocIdForMode('shopping')}</strong>) i Material 3 Expressive-stil! Perfekt både för iPhone (via gratisappen <strong>Scriptable</strong>) och för dig som kör webb-PWA:n:
               </p>
-              <ol className="text-xs leading-relaxed text-[#4E6357] list-decimal pl-4 space-y-1">
+              <ol className="text-xs leading-relaxed text-[var(--m3-text-muted)] list-decimal pl-4 space-y-1">
                 <li>Öppna <strong>Scriptable</strong> (gratis i App Store).</li>
                 <li>Tryck på <strong>+</strong> och klistra in något av de 3 uppdaterade widget-skripten nedan.</li>
                 <li>Lägg till en Scriptable-widget på hemskärmen och välj skriptet!</li>
@@ -885,11 +930,11 @@ Script.complete();`;
                     key={wItem.id}
                     type="button"
                     onClick={() => handleCopy(wItem.id)}
-                    className="min-h-[42px] rounded-2xl border border-[#CDE0D4] bg-[#F6FBF7] hover:bg-[#E4F3EA] px-3 py-2 text-xs font-extrabold text-[#183D2C] flex items-center justify-center gap-1.5 transition-colors"
+                    className="m3-pill-secondary min-h-[42px] rounded-full px-3.5 py-2 text-xs font-bold flex items-center justify-center gap-1.5"
                   >
                     {copiedType === wItem.id ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#059669]" />
+                        <Check className="h-3.5 w-3.5 text-[var(--m3-secondary)]" />
                         <span>Kopierad!</span>
                       </>
                     ) : (
@@ -905,18 +950,21 @@ Script.complete();`;
           )}
 
           {activeSection === 'wear' && (
-            <div className="rounded-3xl bg-white border border-[#DCEAE1] p-4 space-y-3.5 font-['Roboto',sans-serif]">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 font-extrabold text-[#183D2C]">
-                  <Watch className="h-4 w-4 shrink-0" />
+            <div className="m3-tactile-card rounded-[24px] p-4.5 space-y-3.5 font-['Roboto',sans-serif]">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-2 font-display font-extrabold text-[var(--m3-text)]">
+                  <Watch className="h-4 w-4 text-[var(--m3-primary)] shrink-0" />
                   <span>Hem för Wear OS — Material 3 Expressive (Roboto)</span>
                 </div>
-                <span className="rounded-full bg-[#183D2C] text-[#A6F2C6] px-2.5 py-0.5 text-[10px] font-bold">
+                <span
+                  className="rounded-full text-white px-2.5 py-0.5 text-[10px] font-bold"
+                  style={{ backgroundColor: 'var(--m3-primary)' }}
+                >
                   Krona ▲▼ & M3 Expressive Tiles
                 </span>
               </div>
 
-              <p className="text-xs leading-relaxed text-[#4E6357]">
+              <p className="text-xs leading-relaxed text-[var(--m3-text-muted)]">
                 Klockappen och alla <strong>5 äkta Wear OS Tiles (Paneler)</strong> har <strong>Material 3 Expressive</strong>-design med <strong>scrollning uppåt och nedåt med klockans krona</strong>, <strong>horisontell bläddring åt höger och vänster</strong> mellan sidorna, <strong>M3 Expressive-pilknappar (▲ / ▼)</strong> samt den kurvade <strong>Material 3 Expressive-bottenknappen</strong> för <em>+ Händelse</em> och <em>+ Lägg till</em>!
               </p>
 
@@ -979,7 +1027,7 @@ Script.complete();`;
                   href="https://filipcarlberg91.github.io/hem-app/Hem-WearOS.apk"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[42px] rounded-full bg-[#183D2C] text-[#A6F2C6] px-4 py-2 text-xs font-extrabold flex items-center gap-2 hover:bg-[#0F291E] transition-colors"
+                  className="m3-pill-primary min-h-[42px] rounded-full px-4 py-2 text-xs font-bold flex items-center gap-2"
                 >
                   <Watch className="h-4 w-4" />
                   <span>Ladda ner Hem-WearOS.apk (5 sidor + 5 Tiles)</span>
@@ -988,7 +1036,7 @@ Script.complete();`;
                   href="https://filipcarlberg91.github.io/hem-app/Hem-WearOS-Google-Play-Signed.aab"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[42px] rounded-full bg-[#E4F3EA] border border-[#CDE0D4] text-[#183D2C] px-4 py-2 text-xs font-extrabold flex items-center gap-2 hover:bg-[#D8F3E3] transition-colors"
+                  className="m3-tonal-pill-cta min-h-[42px] rounded-full px-4 py-2 text-xs font-bold flex items-center gap-2"
                 >
                   <Watch className="h-4 w-4" />
                   <span>Wear OS .aab (Play Console Klockspår)</span>
@@ -996,7 +1044,7 @@ Script.complete();`;
                 <button
                   type="button"
                   onClick={() => openFloatingPwaWidget('wear')}
-                  className="min-h-[42px] rounded-full bg-[#E4F3EA] border border-[#CDE0D4] text-[#183D2C] px-4 py-2 text-xs font-extrabold flex items-center gap-1.5 hover:bg-[#D8F3E3]"
+                  className="m3-tonal-pill-cta min-h-[42px] rounded-full px-4 py-2 text-xs font-bold flex items-center gap-1.5"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   <span>Testa interaktiv Klockvy (5 sidor + Krona)</span>
@@ -1012,11 +1060,11 @@ Script.complete();`;
                       // Ignore
                     }
                   }}
-                  className="min-h-[42px] rounded-full bg-[#F6FBF7] border border-[#CDE0D4] text-[#183D2C] px-3.5 py-2 text-xs font-extrabold flex items-center gap-1.5 hover:bg-[#E4F3EA]"
+                  className="m3-pill-secondary min-h-[42px] rounded-full px-4 py-2 text-xs font-bold flex items-center gap-1.5"
                 >
                   {copiedType === 'pwa-url' ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[#059669]" />
+                      <Check className="h-3.5 w-3.5 text-[var(--m3-secondary)]" />
                       <span>Länk kopierad!</span>
                     </>
                   ) : (
@@ -1028,9 +1076,15 @@ Script.complete();`;
                 </button>
               </div>
 
-              <div className="rounded-2xl bg-[#E4F3EA] p-3.5 text-xs text-[#183D2C] space-y-2">
+              <div
+                className="rounded-[18px] p-3.5 text-xs space-y-2"
+                style={{
+                  backgroundColor: 'var(--m3-cta-tonal-bg)',
+                  color: 'var(--m3-cta-tonal-text)',
+                }}
+              >
                 <div className="font-extrabold">Så använder du klockappen & alla 5 Wear OS-Tiles:</div>
-                <ol className="list-decimal pl-4 space-y-1.5 text-[#141E18]">
+                <ol className="list-decimal pl-4 space-y-1.5 text-[var(--m3-text)]">
                   <li>
                     <strong>Scrolla uppåt & nedåt med kronan:</strong> Vrid på klockans fysiska krona för att mjukt scrolla uppåt och nedåt genom listorna i klockappen, och svep åt höger eller vänster för att byta mellan <em>Kalender</em>, <em>Inköpslista</em>, <em>Att göra</em>, <em>Anteckningar</em> och <em>Budget</em>.
                   </li>
@@ -1046,13 +1100,19 @@ Script.complete();`;
           )}
         </div>
 
-        <div className="px-6 py-4 border-t border-[#DCEAE1] bg-[#F6FBF7] flex items-center justify-between gap-2 shrink-0">
-          <span className="text-[11px] font-semibold text-[#54685C]">
-            Tips: Tryck <strong className="text-[#183D2C]">Alt + W</strong> på Googlebook OS för att öppna Widgets direkt
+        <div
+          className="px-6 py-4 border-t flex items-center justify-between gap-2 shrink-0"
+          style={{
+            borderColor: 'var(--m3-card-border)',
+            backgroundColor: 'var(--m3-surface-soft)',
+          }}
+        >
+          <span className="text-[11px] font-semibold text-[var(--m3-text-muted)]">
+            Tips: Tryck <strong className="text-[var(--m3-primary)]">Alt + W</strong> på Googlebook OS för att öppna Widgets direkt
           </span>
           <button
             onClick={onClose}
-            className="min-h-[42px] rounded-2xl bg-[#183D2C] px-6 py-2 text-xs font-bold text-white"
+            className="m3-pill-primary min-h-[42px] rounded-full px-6 py-2 text-xs font-bold"
           >
             Stäng
           </button>

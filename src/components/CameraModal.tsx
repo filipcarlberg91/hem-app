@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Camera, RefreshCw, Upload, X, Check, Image as ImageIcon } from 'lucide-react';
+import { ScallopedBadge } from './ExpressiveShapes';
 
 interface CameraModalProps {
   open: boolean;
@@ -251,26 +252,34 @@ export const CameraModal: React.FC<CameraModalProps> = ({ open, onClose, onCaptu
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="w-full max-w-lg rounded-3xl bg-[#F6FBF7] border border-[#CDE0D4] p-6 shadow-2xl">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="m3-modal-panel w-full max-w-lg rounded-[28px] p-6"
+      >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#D8F3E3] text-[#183D2C]">
-              <Camera className="h-5 w-5" />
-            </div>
+            <ScallopedBadge color="var(--m3-scallop-recipes)" size={44}>
+              <Camera className="h-5 w-5 text-white" />
+            </ScallopedBadge>
             <div>
-              <h3 className="text-base font-bold text-[#141E18]">Fota recept eller maträtt</h3>
-              <p className="text-xs text-[#4E6357]">
+              <h3 className="font-display text-base font-extrabold text-[var(--m3-text)]">
+                Fota recept eller maträtt
+              </h3>
+              <p className="text-xs text-[var(--m3-text-muted)]">
                 Kameran tolkar ingredienser och steg automatiskt
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-[#38493F] hover:bg-[#E3EFE7]"
+            className="m3-pill-secondary flex h-10 w-10 items-center justify-center rounded-full"
             aria-label="Stäng kamera"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4.5 w-4.5" />
           </button>
         </div>
 
@@ -291,7 +300,7 @@ export const CameraModal: React.FC<CameraModalProps> = ({ open, onClose, onCaptu
           className="hidden"
         />
 
-        <div className="mt-4 overflow-hidden rounded-2xl bg-[#101D15] relative aspect-4/3 flex items-center justify-center">
+        <div className="mt-4 overflow-hidden rounded-[22px] bg-[#161210] relative aspect-4/3 flex items-center justify-center">
           <video
             ref={videoRef}
             autoPlay
@@ -313,17 +322,19 @@ export const CameraModal: React.FC<CameraModalProps> = ({ open, onClose, onCaptu
 
           {!previewDataUrl && cameraError && (
             <div className="p-6 text-center space-y-4">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#183D2C] text-[#A6F2C6]">
-                <Camera className="h-7 w-7" />
+              <div className="mx-auto flex justify-center">
+                <ScallopedBadge color="var(--m3-primary)" size={56}>
+                  <Camera className="h-6 w-6 text-white" />
+                </ScallopedBadge>
               </div>
-              <p className="text-xs sm:text-sm text-[#D8F3E3] max-w-xs mx-auto leading-relaxed">
+              <p className="text-xs sm:text-sm text-white/90 max-w-xs mx-auto leading-relaxed">
                 {cameraError}
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
                 <button
                   type="button"
                   onClick={() => handleNativeCameraShot('CAMERA')}
-                  className="w-full sm:w-auto min-h-[46px] rounded-2xl bg-[#A6F2C6] px-5 py-2.5 text-xs font-extrabold text-[#082114] hover:bg-[#8CE6B4] flex items-center justify-center gap-2"
+                  className="m3-pill-primary w-full sm:w-auto min-h-[44px] rounded-full px-5 py-2.5 text-xs font-bold flex items-center justify-center gap-2"
                 >
                   <Camera className="h-4 w-4" />
                   Starta kameran
@@ -331,7 +342,7 @@ export const CameraModal: React.FC<CameraModalProps> = ({ open, onClose, onCaptu
                 <button
                   type="button"
                   onClick={() => setRetryCount((c) => c + 1)}
-                  className="w-full sm:w-auto min-h-[46px] rounded-2xl bg-white/15 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/25 flex items-center justify-center gap-2"
+                  className="m3-hero-weather-glass w-full sm:w-auto min-h-[44px] rounded-full px-4 py-2.5 text-xs font-bold text-white hover:bg-white/20 flex items-center justify-center gap-2 transition-colors"
                 >
                   <RefreshCw className="h-4 w-4" />
                   Försök live-kamera igen
@@ -339,7 +350,7 @@ export const CameraModal: React.FC<CameraModalProps> = ({ open, onClose, onCaptu
                 <button
                   type="button"
                   onClick={() => handleNativeCameraShot('PHOTOS')}
-                  className="w-full sm:w-auto min-h-[46px] rounded-2xl bg-white/15 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/25 flex items-center justify-center gap-2"
+                  className="m3-hero-weather-glass w-full sm:w-auto min-h-[44px] rounded-full px-4 py-2.5 text-xs font-bold text-white hover:bg-white/20 flex items-center justify-center gap-2 transition-colors"
                 >
                   <ImageIcon className="h-4 w-4" />
                   Välj ur fotoalbum
@@ -360,7 +371,7 @@ export const CameraModal: React.FC<CameraModalProps> = ({ open, onClose, onCaptu
                     onClick={() =>
                       setFacingMode((prev) => (prev === 'environment' ? 'user' : 'environment'))
                     }
-                    className="min-h-[44px] rounded-2xl border border-[#CDE0D4] px-3.5 py-2 text-xs font-semibold text-[#183D2C] hover:bg-[#E7F3EC] flex items-center gap-1.5 whitespace-nowrap"
+                    className="m3-pill-secondary min-h-[42px] rounded-full px-4 py-2 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap"
                   >
                     <RefreshCw className="h-4 w-4" />
                     Byt kamera
@@ -369,7 +380,7 @@ export const CameraModal: React.FC<CameraModalProps> = ({ open, onClose, onCaptu
                 <button
                   type="button"
                   onClick={() => handleNativeCameraShot('CAMERA')}
-                  className="min-h-[44px] rounded-2xl border border-[#CDE0D4] bg-white px-3.5 py-2 text-xs font-bold text-[#183D2C] hover:bg-[#E7F3EC] flex items-center gap-1.5 whitespace-nowrap"
+                  className="m3-pill-secondary min-h-[42px] rounded-full px-4 py-2 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap"
                 >
                   <Camera className="h-4 w-4" />
                   Systemkamera
@@ -377,7 +388,7 @@ export const CameraModal: React.FC<CameraModalProps> = ({ open, onClose, onCaptu
                 <button
                   type="button"
                   onClick={() => handleNativeCameraShot('PHOTOS')}
-                  className="min-h-[44px] rounded-2xl border border-[#CDE0D4] bg-white px-3.5 py-2 text-xs font-semibold text-[#183D2C] hover:bg-[#E7F3EC] flex items-center gap-1.5 whitespace-nowrap"
+                  className="m3-pill-secondary min-h-[42px] rounded-full px-4 py-2 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap"
                 >
                   <Upload className="h-4 w-4" />
                   Välj bildfil
@@ -387,7 +398,7 @@ export const CameraModal: React.FC<CameraModalProps> = ({ open, onClose, onCaptu
                 <button
                   type="button"
                   onClick={takeSnapshot}
-                  className="min-h-[44px] rounded-2xl bg-[#183D2C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F291E] flex items-center gap-2 whitespace-nowrap"
+                  className="m3-pill-primary min-h-[44px] rounded-full px-5 py-2.5 text-sm font-bold flex items-center gap-2 whitespace-nowrap"
                 >
                   <Camera className="h-4 w-4" />
                   Ta bild
@@ -399,7 +410,7 @@ export const CameraModal: React.FC<CameraModalProps> = ({ open, onClose, onCaptu
               <button
                 type="button"
                 onClick={() => setPreviewDataUrl(null)}
-                className="min-h-[44px] rounded-2xl border border-[#CDE0D4] px-4 py-2 text-xs font-semibold text-[#2E4035] hover:bg-[#E7F3EC] whitespace-nowrap"
+                className="m3-pill-secondary min-h-[44px] rounded-full px-5 py-2 text-xs font-bold whitespace-nowrap"
               >
                 Ta om bild
               </button>
@@ -409,7 +420,7 @@ export const CameraModal: React.FC<CameraModalProps> = ({ open, onClose, onCaptu
                   onCapture(previewDataUrl, previewMime);
                   onClose();
                 }}
-                className="min-h-[44px] rounded-2xl bg-[#183D2C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F291E] flex items-center gap-2 whitespace-nowrap"
+                className="m3-pill-primary min-h-[44px] rounded-full px-5 py-2.5 text-sm font-bold flex items-center gap-2 whitespace-nowrap"
               >
                 <Check className="h-4 w-4" />
                 Skanna recept från bild

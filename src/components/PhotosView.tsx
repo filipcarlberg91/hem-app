@@ -31,6 +31,7 @@ import {
 } from '../types';
 import { compressGalleryPhoto } from '../utils/cloudHouseholdSync';
 import { UserAvatarBubble } from './ProfileAccountModal';
+import { ScallopedBadge } from './ExpressiveShapes';
 
 const QUICK_REACTION_EMOJIS = ['❤️', '😍', '😂', '🥰', '🔥', '👏', '🎉', '👍'];
 const COMMENT_EMOJI_PALETTE = [
@@ -439,43 +440,50 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
         className="hidden"
       />
 
-      {/* Top Header Banner */}
-      <section className="rounded-3xl bg-[#183D2C] text-white p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#A6F2C6]">
-            <span>Bilder & Familjealbum</span>
-            <span aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={onOpenSharingSettings}
-              className="inline-flex items-center gap-1.5 underline decoration-[#A6F2C6]/60 hover:text-white transition-colors"
-            >
-              {sharedWithNames.length > 0 ? (
-                <>
-                  <Users className="h-3.5 w-3.5" />
-                  <span>Delas med: {sharedWithNames.join(', ')}</span>
-                </>
-              ) : (
-                <>
-                  <Lock className="h-3.5 w-3.5" />
-                  <span>Privat sida (endast du ser dessa bilder — ändra i profilen)</span>
-                </>
-              )}
-            </button>
+      {/* Top Header Hero Banner */}
+      <section className="m3-hero-surface text-white p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex items-start gap-4">
+          <div className="hidden sm:flex shrink-0 mt-0.5">
+            <ScallopedBadge color="rgba(255,255,255,0.22)" size={50}>
+              <ImageIcon className="h-5 w-5 text-white stroke-[2.2]" />
+            </ScallopedBadge>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Era bilder, minnen & album
-          </h1>
-          <p className="text-xs sm:text-sm text-[#CDE8D8] max-w-2xl">
-            Bläddra i Google Foto-vy, justera bildstorleken och tryck på valfri bild för att öppna helskärm, reagera med emojis och kommentera.
-          </p>
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-white/85">
+              <span>Bilder & Familjealbum</span>
+              <span aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={onOpenSharingSettings}
+                className="inline-flex items-center gap-1.5 underline decoration-white/50 hover:text-white transition-colors"
+              >
+                {sharedWithNames.length > 0 ? (
+                  <>
+                    <Users className="h-3.5 w-3.5" />
+                    <span>Delas med: {sharedWithNames.join(', ')}</span>
+                  </>
+                ) : (
+                  <>
+                    <Lock className="h-3.5 w-3.5" />
+                    <span>Privat sida (endast du ser dessa bilder — ändra i profilen)</span>
+                  </>
+                )}
+              </button>
+            </div>
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Era bilder, minnen & album
+            </h1>
+            <p className="text-xs sm:text-sm text-white/80 max-w-2xl">
+              Bläddra i Google Foto-vy, justera bildstorleken och tryck på valfri bild för att öppna helskärm, reagera med emojis och kommentera.
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={() => setShowCreateAlbumModal(true)}
-            className="min-h-[44px] rounded-2xl bg-white/15 hover:bg-white/25 border border-white/20 px-4 py-2.5 text-xs font-extrabold text-white flex items-center gap-2 transition-colors"
+            className="min-h-[44px] rounded-full bg-white/15 hover:bg-white/25 border border-white/25 backdrop-blur-xs px-5 py-2.5 text-xs font-extrabold text-white flex items-center gap-2 transition-all active:scale-95"
           >
             <FolderPlus className="h-4 w-4" />
             <span>Nytt album</span>
@@ -484,7 +492,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="min-h-[44px] rounded-2xl bg-[#A6F2C6] hover:bg-[#8CE6B4] px-5 py-2.5 text-xs font-extrabold text-[#082114] flex items-center gap-2 shadow-md transition-colors"
+            className="min-h-[44px] rounded-full bg-white/95 hover:bg-white px-5 py-2.5 text-xs font-extrabold text-[var(--m3-primary)] flex items-center gap-2 shadow-md transition-all active:scale-95"
           >
             <Camera className="h-4 w-4" />
             <span>Ladda upp bilder</span>
@@ -493,16 +501,16 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
       </section>
 
       {/* Albums Filter Bar + Google Photos Grid Size Controller */}
-      <section className="rounded-3xl bg-white border border-[#D8E6DD] p-4 sm:p-5 space-y-3.5">
+      <section className="m3-tactile-card p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-extrabold text-[#183D2C]">
+          <div className="flex items-center gap-2 text-xs font-extrabold text-[var(--m3-primary)]">
             <Folders className="h-4 w-4" />
             <span>Album ({albums.length})</span>
             {activeAlbumObj && (
               <button
                 type="button"
                 onClick={() => onDeleteAlbum(activeAlbumObj)}
-                className="ml-2 text-xs font-bold text-[#9E2A2B] hover:underline flex items-center gap-1"
+                className="ml-2 rounded-full px-2.5 py-0.5 text-xs font-bold text-[#9E2A2B] hover:bg-[#FCE4E2] flex items-center gap-1 transition-colors"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>Ta bort "{activeAlbumObj.name}"</span>
@@ -511,11 +519,11 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
           </div>
 
           {/* Google Photos Grid Size / Zoom Control */}
-          <div className="flex items-center justify-between sm:justify-end gap-2 bg-[#F2F8F4] border border-[#D5E8DC] rounded-2xl px-3 py-1.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-[#183D2C]">
+          <div className="m3-segmented-track flex items-center justify-between sm:justify-end gap-2 px-3 py-1.5">
+            <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-[var(--m3-primary)]">
               <Grid className="h-3.5 w-3.5" />
               <span>Bildstorlek:</span>
-              <span className="text-[#4A6355] font-semibold">
+              <span className="text-[var(--m3-text-muted)] font-semibold">
                 {activeZoomSpec.label}
               </span>
             </div>
@@ -525,7 +533,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                 type="button"
                 onClick={() => updateGridZoom(gridZoomLevel - 1)}
                 disabled={gridZoomLevel <= 1}
-                className="h-7 w-7 rounded-xl bg-white border border-[#CDE0D4] text-[#183D2C] flex items-center justify-center hover:bg-[#E4F3EA] disabled:opacity-40 transition-colors"
+                className="m3-pill-secondary h-7 w-7 flex items-center justify-center disabled:opacity-40"
                 title="Mindre bilder (fler i bredd)"
                 aria-label="Mindre bilder"
               >
@@ -538,10 +546,10 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                     key={preset.level}
                     type="button"
                     onClick={() => updateGridZoom(preset.level)}
-                    className={`h-6 min-w-[26px] px-1.5 rounded-lg text-[10px] font-extrabold transition-all ${
+                    className={`h-6 min-w-[26px] px-2 rounded-full text-[10px] font-extrabold transition-all ${
                       gridZoomLevel === preset.level
-                        ? 'bg-[#183D2C] text-[#A6F2C6] shadow-2xs'
-                        : 'text-[#4A6355] hover:bg-white'
+                        ? 'm3-pill-primary'
+                        : 'text-[var(--m3-text-muted)] hover:bg-[var(--m3-card-bg)]'
                     }`}
                     title={preset.label}
                   >
@@ -554,7 +562,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                 type="button"
                 onClick={() => updateGridZoom(gridZoomLevel + 1)}
                 disabled={gridZoomLevel >= 5}
-                className="h-7 w-7 rounded-xl bg-white border border-[#CDE0D4] text-[#183D2C] flex items-center justify-center hover:bg-[#E4F3EA] disabled:opacity-40 transition-colors"
+                className="m3-pill-secondary h-7 w-7 flex items-center justify-center disabled:opacity-40"
                 title="Större bilder"
                 aria-label="Större bilder"
               >
@@ -568,10 +576,8 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
           <button
             type="button"
             onClick={() => setSelectedAlbumId('all')}
-            className={`min-h-[40px] rounded-2xl px-4 py-2 text-xs font-extrabold flex items-center gap-2 whitespace-nowrap transition-colors shrink-0 ${
-              selectedAlbumId === 'all'
-                ? 'bg-[#183D2C] text-white shadow-xs'
-                : 'bg-[#F2F8F4] text-[#2E4035] hover:bg-[#E4F3EA]'
+            className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-extrabold flex items-center gap-2 whitespace-nowrap transition-all shrink-0 ${
+              selectedAlbumId === 'all' ? 'm3-pill-primary' : 'm3-tonal-pill-cta'
             }`}
           >
             <ImageIcon className="h-3.5 w-3.5" />
@@ -581,10 +587,8 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
           <button
             type="button"
             onClick={() => setSelectedAlbumId('favorites')}
-            className={`min-h-[40px] rounded-2xl px-4 py-2 text-xs font-extrabold flex items-center gap-2 whitespace-nowrap transition-colors shrink-0 ${
-              selectedAlbumId === 'favorites'
-                ? 'bg-[#183D2C] text-white shadow-xs'
-                : 'bg-[#F2F8F4] text-[#2E4035] hover:bg-[#E4F3EA]'
+            className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-extrabold flex items-center gap-2 whitespace-nowrap transition-all shrink-0 ${
+              selectedAlbumId === 'favorites' ? 'm3-pill-primary' : 'm3-tonal-pill-cta'
             }`}
           >
             <Star className="h-3.5 w-3.5" />
@@ -599,10 +603,8 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                 key={alb.id}
                 type="button"
                 onClick={() => setSelectedAlbumId(alb.id)}
-                className={`min-h-[40px] rounded-2xl px-4 py-2 text-xs font-extrabold flex items-center gap-2 whitespace-nowrap transition-colors shrink-0 ${
-                  isSelected
-                    ? 'bg-[#183D2C] text-white shadow-xs'
-                    : 'bg-[#F2F8F4] text-[#2E4035] hover:bg-[#E4F3EA]'
+                className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-extrabold flex items-center gap-2 whitespace-nowrap transition-all shrink-0 ${
+                  isSelected ? 'm3-pill-primary' : 'm3-tonal-pill-cta'
                 }`}
               >
                 <Folders className="h-3.5 w-3.5" />
@@ -616,7 +618,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
           <button
             type="button"
             onClick={() => setShowCreateAlbumModal(true)}
-            className="min-h-[40px] rounded-2xl border border-dashed border-[#8AB59B] bg-[#F6FBF7] hover:bg-[#E4F3EA] px-3.5 py-2 text-xs font-extrabold text-[#183D2C] flex items-center gap-1.5 whitespace-nowrap shrink-0"
+            className="min-h-[40px] rounded-full border border-dashed border-[var(--m3-border-strong)] bg-[var(--m3-list-row-bg)] hover:bg-[var(--m3-cta-tonal-bg)] px-4 py-2 text-xs font-extrabold text-[var(--m3-primary)] flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Skapa album</span>
@@ -624,7 +626,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
         </div>
 
         {activeAlbumObj?.description && (
-          <p className="text-xs text-[#54685C] pt-1 border-t border-[#EBF2EE]">
+          <p className="text-xs text-[var(--m3-text-muted)] pt-2 border-t border-[var(--m3-list-row-border)]">
             {activeAlbumObj.description}
           </p>
         )}
@@ -632,19 +634,21 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
 
       {/* Google Photos-Style GridView or Empty State */}
       {filteredPhotos.length === 0 ? (
-        <section className="rounded-3xl bg-white border border-[#D8E6DD] p-10 text-center space-y-4">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-[#E4F3EA] text-[#183D2C]">
-            <ImageIcon className="h-8 w-8" />
+        <section className="m3-tactile-card p-10 text-center space-y-4">
+          <div className="flex justify-center">
+            <ScallopedBadge color="var(--m3-scallop-photos)" size={58}>
+              <ImageIcon className="h-7 w-7 text-white" />
+            </ScallopedBadge>
           </div>
           <div className="space-y-1 max-w-md mx-auto">
-            <h2 className="text-lg font-extrabold text-[#141E18]">
+            <h2 className="font-display text-lg font-extrabold text-[var(--m3-text)]">
               {selectedAlbumId === 'all'
                 ? 'Inga bilder uppladdade ännu'
                 : selectedAlbumId === 'favorites'
                 ? 'Inga favoritmarkerade bilder ännu'
                 : `Inga bilder i albumet "${activeAlbumObj?.name || ''}" ännu`}
             </h2>
-            <p className="text-xs text-[#54685C]">
+            <p className="text-xs text-[var(--m3-text-muted)]">
               Ladda upp bilder från din telefon, surfplatta eller dator. Tryck på en bild i rutnätet för att öppna den, reagera med emojis och kommentera.
             </p>
           </div>
@@ -652,7 +656,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="min-h-[44px] rounded-2xl bg-[#183D2C] hover:bg-[#0F291E] px-5 py-2.5 text-xs font-extrabold text-white flex items-center gap-2 shadow-sm"
+              className="m3-pill-primary min-h-[44px] px-5 py-2.5 text-xs font-extrabold flex items-center gap-2"
             >
               <Upload className="h-4 w-4" />
               <span>Välj bilder att ladda upp</span>
@@ -660,7 +664,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
             <button
               type="button"
               onClick={() => setShowCreateAlbumModal(true)}
-              className="min-h-[44px] rounded-2xl bg-[#E4F3EA] hover:bg-[#D8F3E3] border border-[#CDE0D4] px-4 py-2.5 text-xs font-extrabold text-[#183D2C] flex items-center gap-2"
+              className="m3-tonal-pill-cta min-h-[44px] px-5 py-2.5 text-xs font-extrabold flex items-center gap-2"
             >
               <FolderPlus className="h-4 w-4" />
               <span>Skapa nytt album</span>
@@ -671,12 +675,12 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
         <section className="space-y-6">
           {groupedPhotosByDate.map((group) => (
             <div key={group.dateKey} className="space-y-2.5">
-              {/* Date Group Header (Google Photos style) */}
+              {/* Date Group Header */}
               <div className="flex items-center justify-between px-1">
-                <h2 className="text-sm sm:text-base font-extrabold text-[#141E18] capitalize">
+                <h2 className="font-display text-sm sm:text-base font-extrabold text-[var(--m3-text)] capitalize">
                   {group.label}
                 </h2>
-                <span className="text-[11px] font-bold text-[#54685C] font-mono tabular-nums">
+                <span className="rounded-full bg-[var(--m3-cta-tonal-bg)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--m3-primary)] font-mono tabular-nums">
                   {group.items.length} {group.items.length === 1 ? 'bild' : 'bilder'}
                 </span>
               </div>
@@ -708,7 +712,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                           setIsZoomed(false);
                         }
                       }}
-                      className={`group relative aspect-square overflow-hidden bg-[#E4EFE8] cursor-pointer select-none border border-[#D8E6DD]/80 shadow-2xs ${activeZoomSpec.radiusClass}`}
+                      className={`group relative aspect-square overflow-hidden bg-[var(--m3-list-row-bg)] cursor-pointer select-none border border-[var(--m3-card-border)] shadow-2xs ${activeZoomSpec.radiusClass}`}
                     >
                       <img
                         src={photo.imageUrl}
@@ -737,7 +741,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                         />
                       </button>
 
-                      {/* Bottom overlay with reaction/comment count indicators when present */}
+                      {/* Bottom overlay with reaction/comment count indicators */}
                       {(reactionCount > 0 || commentCount > 0 || (gridZoomLevel >= 4 && photo.caption)) && (
                         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-2 py-1.5 flex items-end justify-between gap-1.5 text-white">
                           {gridZoomLevel >= 4 && photo.caption ? (
@@ -781,17 +785,23 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg max-h-[90vh] flex flex-col rounded-3xl bg-[#F6FBF7] border border-[#CDE0D4] shadow-2xl overflow-hidden"
+            className="m3-modal-panel w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden"
           >
-            <div className="bg-[#183D2C] px-6 py-4 text-white flex items-center justify-between">
+            <div
+              className="px-6 py-4 text-white flex items-center justify-between"
+              style={{
+                background:
+                  'linear-gradient(135deg, var(--m3-hero-from) 0%, var(--m3-hero-mid) 55%, var(--m3-hero-to) 100%)',
+              }}
+            >
               <div className="flex items-center gap-2.5">
-                <Camera className="h-5 w-5 text-[#A6F2C6]" />
-                <h3 className="text-base font-extrabold">Ladda upp bilder</h3>
+                <Camera className="h-5 w-5 text-white" />
+                <h3 className="font-display text-base font-extrabold">Ladda upp bilder</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowUploadModal(false)}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -802,7 +812,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
               className="flex-1 overflow-y-auto p-6 space-y-4"
             >
               {isCompressing && (
-                <div className="rounded-2xl bg-[#E4F3EA] p-4 text-xs font-bold text-[#183D2C] text-center">
+                <div className="m3-list-row p-4 text-xs font-bold text-[var(--m3-primary)] text-center">
                   Läser in bild i originalstorlek (full upplösning)...
                 </div>
               )}
@@ -812,7 +822,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                   {pendingPreviews.map((src, idx) => (
                     <div
                       key={idx}
-                      className="relative rounded-2xl overflow-hidden aspect-square border border-[#CDE0D4] bg-black"
+                      className="relative rounded-2xl overflow-hidden aspect-square border border-[var(--m3-card-border)] bg-black"
                     >
                       <img
                         src={src}
@@ -835,7 +845,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="rounded-2xl border-2 border-dashed border-[#8AB59B] bg-white hover:bg-[#E4F3EA] aspect-square flex flex-col items-center justify-center gap-1 text-xs font-extrabold text-[#183D2C]"
+                    className="rounded-2xl border-2 border-dashed border-[var(--m3-border-strong)] bg-[var(--m3-card-bg)] hover:bg-[var(--m3-cta-tonal-bg)] aspect-square flex flex-col items-center justify-center gap-1 text-xs font-extrabold text-[var(--m3-primary)] transition-colors"
                   >
                     <Plus className="h-5 w-5" />
                     <span>Fler bilder</span>
@@ -844,14 +854,14 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
               )}
 
               <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-bold text-[#2E4035]">
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="text-xs font-bold text-[var(--m3-text-muted)]">
                     Bildtext / kommentar (frivilligt)
                   </label>
                   <button
                     type="button"
                     onClick={() => setShowCaptionEmojiPicker((v) => !v)}
-                    className="text-xs font-bold text-[#183D2C] flex items-center gap-1 hover:underline"
+                    className="rounded-full px-2.5 py-0.5 text-xs font-bold text-[var(--m3-primary)] hover:bg-[var(--m3-cta-tonal-bg)] flex items-center gap-1"
                   >
                     <Smile className="h-3.5 w-3.5" />
                     <span>Lägg till emoji</span>
@@ -859,13 +869,13 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                 </div>
 
                 {showCaptionEmojiPicker && (
-                  <div className="mb-2 rounded-2xl bg-white border border-[#CDE0D4] p-2 flex flex-wrap gap-1">
+                  <div className="mb-2 m3-tactile-card p-2 flex flex-wrap gap-1 !rounded-2xl">
                     {COMMENT_EMOJI_PALETTE.map((em) => (
                       <button
                         key={em}
                         type="button"
                         onClick={() => setUploadCaption((prev) => `${prev}${em}`)}
-                        className="h-8 w-8 rounded-lg hover:bg-[#E4F3EA] flex items-center justify-center text-base"
+                        className="h-8 w-8 rounded-full hover:bg-[var(--m3-cta-tonal-bg)] flex items-center justify-center text-base"
                       >
                         {em}
                       </button>
@@ -878,18 +888,18 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                   value={uploadCaption}
                   onChange={(e) => setUploadCaption(e.target.value)}
                   placeholder="t.ex. Helgutflykt i solen ☀️❤️"
-                  className="w-full min-h-[44px] rounded-2xl bg-white border border-[#CDE0D4] px-4 py-2 text-sm text-[#141E18]"
+                  className="m3-input w-full min-h-[44px] px-4 py-2 text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2E4035] mb-1">
+                <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1.5">
                   Lägg i album (frivilligt)
                 </label>
                 <select
                   value={uploadAlbumId}
                   onChange={(e) => setUploadAlbumId(e.target.value)}
-                  className="w-full min-h-[44px] rounded-2xl bg-white border border-[#CDE0D4] px-4 py-2 text-sm font-semibold text-[#141E18]"
+                  className="m3-input w-full min-h-[44px] px-4 py-2 text-sm font-semibold"
                 >
                   <option value="none">Inget specifikt album (Alla bilder)</option>
                   {albums.map((a) => (
@@ -903,7 +913,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
 
               {uploadAlbumId === '__new__' && (
                 <div>
-                  <label className="block text-xs font-bold text-[#2E4035] mb-1">
+                  <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1.5">
                     Namn på nytt album *
                   </label>
                   <input
@@ -912,26 +922,26 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                     value={inlineNewAlbumName}
                     onChange={(e) => setInlineNewAlbumName(e.target.value)}
                     placeholder="t.ex. Sommar 2026, Barnen, Renovering..."
-                    className="w-full min-h-[44px] rounded-2xl bg-white border border-[#CDE0D4] px-4 py-2 text-sm text-[#141E18]"
+                    className="m3-input w-full min-h-[44px] px-4 py-2 text-sm"
                   />
                 </div>
               )}
 
-              <div className="pt-2 flex items-center justify-end gap-2">
+              <div className="pt-2 flex items-center justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={() => {
                     setPendingPreviews([]);
                     setShowUploadModal(false);
                   }}
-                  className="min-h-[44px] rounded-2xl bg-white border border-[#CDE0D4] px-4 py-2 text-xs font-bold text-[#2E4035]"
+                  className="m3-pill-secondary min-h-[44px] px-5 py-2 text-xs font-bold"
                 >
                   Avbryt
                 </button>
                 <button
                   type="submit"
                   disabled={pendingPreviews.length === 0 || isCompressing}
-                  className="min-h-[44px] rounded-2xl bg-[#183D2C] px-6 py-2 text-xs font-extrabold text-white hover:bg-[#0F291E] disabled:opacity-50"
+                  className="m3-pill-primary min-h-[44px] px-6 py-2 text-xs font-bold"
                 >
                   Publicera {pendingPreviews.length}{' '}
                   {pendingPreviews.length === 1 ? 'bild' : 'bilder'}
@@ -950,17 +960,23 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl bg-[#F6FBF7] border border-[#CDE0D4] shadow-2xl overflow-hidden"
+            className="m3-modal-panel w-full max-w-md overflow-hidden"
           >
-            <div className="bg-[#183D2C] px-6 py-4 text-white flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <FolderPlus className="h-5 w-5 text-[#A6F2C6]" />
-                <h3 className="text-base font-extrabold">Skapa nytt album</h3>
+            <div
+              className="px-6 py-4 text-white flex items-center justify-between"
+              style={{
+                background:
+                  'linear-gradient(135deg, var(--m3-hero-from) 0%, var(--m3-hero-mid) 55%, var(--m3-hero-to) 100%)',
+              }}
+            >
+              <div className="flex items-center gap-2.5">
+                <FolderPlus className="h-5 w-5 text-white" />
+                <h3 className="font-display text-base font-extrabold">Skapa nytt album</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowCreateAlbumModal(false)}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -968,7 +984,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
 
             <form onSubmit={handleCreateAlbumSubmit} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[#2E4035] mb-1">
+                <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1.5">
                   Albumets namn *
                 </label>
                 <input
@@ -977,12 +993,12 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                   value={newAlbumName}
                   onChange={(e) => setNewAlbumName(e.target.value)}
                   placeholder="t.ex. Semester, Familjemiddagar, Trädgård..."
-                  className="w-full min-h-[44px] rounded-2xl bg-white border border-[#CDE0D4] px-4 py-2 text-sm text-[#141E18]"
+                  className="m3-input w-full min-h-[44px] px-4 py-2 text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2E4035] mb-1">
+                <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1.5">
                   Beskrivning (frivilligt)
                 </label>
                 <input
@@ -990,21 +1006,21 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                   value={newAlbumDesc}
                   onChange={(e) => setNewAlbumDesc(e.target.value)}
                   placeholder="Kort beskrivning av albumet"
-                  className="w-full min-h-[44px] rounded-2xl bg-white border border-[#CDE0D4] px-4 py-2 text-sm text-[#141E18]"
+                  className="m3-input w-full min-h-[44px] px-4 py-2 text-sm"
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex justify-end gap-2.5 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowCreateAlbumModal(false)}
-                  className="min-h-[42px] rounded-2xl bg-white border border-[#CDE0D4] px-4 py-2 text-xs font-bold text-[#2E4035]"
+                  className="m3-pill-secondary min-h-[42px] px-5 py-2 text-xs font-bold"
                 >
                   Avbryt
                 </button>
                 <button
                   type="submit"
-                  className="min-h-[42px] rounded-2xl bg-[#183D2C] px-5 py-2 text-xs font-extrabold text-white hover:bg-[#0F291E]"
+                  className="m3-pill-primary min-h-[42px] px-5 py-2 text-xs font-bold"
                 >
                   Skapa album
                 </button>
@@ -1014,7 +1030,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
         </div>
       )}
 
-      {/* Photo Detail & Lightbox Modal (Opens when tapping any photo in the grid — includes Reactions & Comments) */}
+      {/* Photo Detail & Lightbox Modal */}
       {fullscreenPhoto && (
         <div
           onClick={() => {
@@ -1063,7 +1079,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                       e.target.value ? e.target.value : undefined
                     )
                   }
-                  className="h-9 rounded-2xl bg-white/15 border border-white/20 px-2.5 text-xs font-bold text-white focus:outline-none"
+                  className="h-9 rounded-full bg-white/15 border border-white/20 px-3 text-xs font-bold text-white focus:outline-none"
                   title="Välj album"
                 >
                   <option value="" className="text-black">
@@ -1080,7 +1096,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
               <button
                 type="button"
                 onClick={() => onToggleFavoritePhoto(fullscreenPhoto.id)}
-                className={`flex h-9 w-9 items-center justify-center rounded-2xl transition-colors ${
+                className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
                   fullscreenPhoto.favorite
                     ? 'bg-[#FBBF24]/25 text-[#FBBF24]'
                     : 'bg-white/15 text-white hover:bg-white/25'
@@ -1095,7 +1111,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
               <button
                 type="button"
                 onClick={() => setIsZoomed((z) => !z)}
-                className="min-h-[36px] rounded-2xl bg-white/15 hover:bg-white/25 px-3 py-1.5 text-xs font-bold text-white flex items-center gap-1.5"
+                className="min-h-[36px] rounded-full bg-white/15 hover:bg-white/25 px-3.5 py-1.5 text-xs font-bold text-white flex items-center gap-1.5"
                 title="Zooma bild"
               >
                 {isZoomed ? (
@@ -1111,7 +1127,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
               <button
                 type="button"
                 onClick={() => downloadPhotoFile(fullscreenPhoto)}
-                className="min-h-[36px] rounded-2xl bg-[#A6F2C6] hover:bg-[#8CE6B4] px-3 py-1.5 text-xs font-extrabold text-[#082114] flex items-center gap-1.5"
+                className="min-h-[36px] rounded-full bg-white/95 hover:bg-white px-3.5 py-1.5 text-xs font-extrabold text-[var(--m3-primary)] flex items-center gap-1.5"
                 title="Ladda ner bild"
               >
                 <Download className="h-4 w-4" />
@@ -1125,7 +1141,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                   setFullscreenPhotoId(null);
                   onDeletePhoto(toDelete);
                 }}
-                className="flex h-9 w-9 items-center justify-center rounded-2xl bg-white/15 hover:bg-[#9E2A2B] text-white transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 hover:bg-[#9E2A2B] text-white transition-colors"
                 title="Ta bort bild"
               >
                 <Trash2 className="h-4 w-4" />
@@ -1179,7 +1195,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                 transform: isZoomed ? 'scale(1.85)' : 'scale(1)',
                 transition: 'transform 0.22s ease-out',
               }}
-              className="max-h-[54vh] sm:max-h-[62vh] max-w-[94vw] object-contain rounded-xl shadow-2xl cursor-zoom-in"
+              className="max-h-[54vh] sm:max-h-[62vh] max-w-[94vw] object-contain rounded-2xl shadow-2xl cursor-zoom-in"
             />
 
             {filteredPhotos.length > 1 && (
@@ -1213,7 +1229,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
             )}
 
             {/* Emoji Reactions Bar */}
-            <div className="flex items-center justify-between gap-2 flex-wrap bg-white/10 backdrop-blur-md rounded-2xl px-3.5 py-2 border border-white/15">
+            <div className="flex items-center justify-between gap-2 flex-wrap bg-white/10 backdrop-blur-md rounded-[22px] px-3.5 py-2 border border-white/15">
               <div className="flex items-center gap-1.5 flex-wrap">
                 {QUICK_REACTION_EMOJIS.map((em) => {
                   const info = fullscreenReactionGroups.get(em);
@@ -1225,9 +1241,9 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                       type="button"
                       onClick={() => onToggleReaction(fullscreenPhoto.id, em)}
                       title={info?.names.length ? info.names.join(', ') : `Reagera med ${em}`}
-                      className={`min-h-[34px] rounded-xl px-2.5 py-1 text-xs font-bold flex items-center gap-1 transition-transform ${
+                      className={`min-h-[34px] rounded-full px-3 py-1 text-xs font-bold flex items-center gap-1 transition-transform ${
                         mine
-                          ? 'bg-[#A6F2C6] text-[#082114] scale-105'
+                          ? 'bg-white text-[var(--m3-primary)] scale-105'
                           : count > 0
                           ? 'bg-white/25 text-white'
                           : 'bg-white/10 text-white hover:bg-white/20'
@@ -1252,9 +1268,9 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                       type="button"
                       onClick={() => onToggleReaction(fullscreenPhoto.id, emoji)}
                       title={info.names.join(', ')}
-                      className={`min-h-[34px] rounded-xl px-2.5 py-1 text-xs font-bold flex items-center gap-1 ${
+                      className={`min-h-[34px] rounded-full px-3 py-1 text-xs font-bold flex items-center gap-1 ${
                         info.reactedByMe
-                          ? 'bg-[#A6F2C6] text-[#082114]'
+                          ? 'bg-white text-[var(--m3-primary)]'
                           : 'bg-white/25 text-white'
                       }`}
                     >
@@ -1268,10 +1284,10 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowAllReactionEmojis((v) => !v)}
-                  className="min-h-[34px] rounded-xl bg-white/15 hover:bg-white/25 px-2.5 py-1 text-xs font-bold text-white flex items-center gap-1"
+                  className="min-h-[34px] rounded-full bg-white/15 hover:bg-white/25 px-3 py-1 text-xs font-bold text-white flex items-center gap-1"
                   title="Fler reaktioner"
                 >
-                  <Heart className="h-3.5 w-3.5 text-[#A6F2C6]" />
+                  <Heart className="h-3.5 w-3.5 text-white" />
                   <span>+</span>
                 </button>
               </div>
@@ -1283,7 +1299,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
             </div>
 
             {showAllReactionEmojis && (
-              <div className="rounded-2xl bg-[#141E18] border border-white/20 p-2.5 flex flex-wrap gap-1.5">
+              <div className="rounded-[22px] bg-[#1C1917] border border-white/20 p-2.5 flex flex-wrap gap-1.5">
                 {COMMENT_EMOJI_PALETTE.map((em) => (
                   <button
                     key={em}
@@ -1292,7 +1308,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                       onToggleReaction(fullscreenPhoto.id, em);
                       setShowAllReactionEmojis(false);
                     }}
-                    className="h-8 w-8 rounded-lg hover:bg-white/15 flex items-center justify-center text-base"
+                    className="h-8 w-8 rounded-full hover:bg-white/15 flex items-center justify-center text-base"
                   >
                     {em}
                   </button>
@@ -1302,7 +1318,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
 
             {/* Comments List inside Photo Modal */}
             {(fullscreenPhoto.comments || []).length > 0 && (
-              <div className="max-h-36 overflow-y-auto space-y-1.5 bg-black/65 rounded-2xl p-3 border border-white/15">
+              <div className="max-h-36 overflow-y-auto space-y-1.5 bg-black/65 rounded-[22px] p-3 border border-white/15">
                 {fullscreenPhoto.comments.map((c: PhotoComment) => {
                   const isMine =
                     c.authorEmail.trim().toLowerCase() ===
@@ -1313,10 +1329,10 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                       className="text-xs text-white flex items-center justify-between gap-2 py-0.5"
                     >
                       <div className="min-w-0">
-                        <span className="font-extrabold text-[#A6F2C6] mr-1.5">
+                        <span className="font-extrabold text-white mr-1.5">
                           {c.authorName}:
                         </span>
-                        <span className="text-white/95 break-words">{c.text}</span>
+                        <span className="text-white/90 break-words">{c.text}</span>
                       </div>
                       {isMine && (
                         <button
@@ -1335,13 +1351,13 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
             )}
 
             {showFullscreenEmojis && (
-              <div className="rounded-2xl bg-[#141E18] border border-white/20 p-2 flex flex-wrap gap-1">
+              <div className="rounded-[22px] bg-[#1C1917] border border-white/20 p-2 flex flex-wrap gap-1">
                 {COMMENT_EMOJI_PALETTE.map((em) => (
                   <button
                     key={em}
                     type="button"
                     onClick={() => setFullscreenComment((prev) => `${prev}${em}`)}
-                    className="h-8 w-8 rounded-lg hover:bg-white/15 flex items-center justify-center text-base"
+                    className="h-8 w-8 rounded-full hover:bg-white/15 flex items-center justify-center text-base"
                   >
                     {em}
                   </button>
@@ -1356,7 +1372,7 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
               <button
                 type="button"
                 onClick={() => setShowFullscreenEmojis((v) => !v)}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white hover:bg-white/25"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
                 title="Emojis"
               >
                 <Smile className="h-4 w-4" />
@@ -1366,11 +1382,11 @@ export const PhotosView: React.FC<PhotosViewProps> = ({
                 value={fullscreenComment}
                 onChange={(e) => setFullscreenComment(e.target.value)}
                 placeholder="Skriv en kommentar..."
-                className="flex-1 min-h-[40px] rounded-2xl bg-white/15 border border-white/20 px-4 py-2 text-xs text-white placeholder:text-white/60 focus:outline-none focus:border-[#A6F2C6]"
+                className="flex-1 min-h-[40px] rounded-full bg-white/15 border border-white/20 px-4 py-2 text-xs text-white placeholder:text-white/60 focus:outline-none focus:border-white"
               />
               <button
                 type="submit"
-                className="min-h-[40px] rounded-2xl bg-[#A6F2C6] px-4 py-2 text-xs font-extrabold text-[#082114] hover:bg-[#8CE6B4] flex items-center gap-1.5"
+                className="min-h-[40px] rounded-full bg-white/95 hover:bg-white px-4 py-2 text-xs font-extrabold text-[var(--m3-primary)] flex items-center gap-1.5"
               >
                 <Send className="h-3.5 w-3.5" />
                 <span>Skicka</span>

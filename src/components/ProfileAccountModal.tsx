@@ -38,6 +38,7 @@ import {
   WorkspaceDataSlice,
 } from '../utils/cloudHouseholdSync';
 import { usePWAInstall } from '../hooks/usePWAInstall';
+import { ScallopedBadge } from './ExpressiveShapes';
 
 export const SHAREABLE_PAGE_OPTIONS: {
   id: ShareableModule;
@@ -244,19 +245,21 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#F6FBF7] px-4 py-10 text-[#141E18]">
-      <div className="w-full max-w-md rounded-3xl bg-white border border-[#CDE0D4] shadow-2xl overflow-hidden">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--m3-surface)] px-4 py-10 text-[var(--m3-text)]">
+      <div className="m3-modal-panel w-full max-w-md rounded-[28px] overflow-hidden">
         {/* Top Banner */}
-        <div className="bg-[#183D2C] px-6 py-7 text-center text-white">
-          <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/15 border border-white/25 shadow-md">
-            <img
-              src={`${import.meta.env.BASE_URL}icon.svg`}
-              alt="Hem"
-              className="h-11 w-11 rounded-xl"
-            />
+        <div className="m3-hero-surface px-6 py-7 text-center text-white">
+          <div className="mx-auto mb-3 flex justify-center">
+            <ScallopedBadge color="rgba(255,255,255,0.22)" size={68}>
+              <img
+                src={`${import.meta.env.BASE_URL}icon.svg`}
+                alt="Hem"
+                className="h-10 w-10 rounded-xl shadow-xs"
+              />
+            </ScallopedBadge>
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight">Välkommen till Hem</h1>
-          <p className="mt-1 text-xs text-[#CDE8D8]">
+          <h1 className="font-display text-2xl font-extrabold tracking-tight">Välkommen till Hem</h1>
+          <p className="mt-1 text-xs text-white/85 leading-relaxed">
             Skapa ett personligt konto och välj själv vilka i familjen eller bland dina vänner du vill dela innehåll med
           </p>
         </div>
@@ -281,7 +284,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                     setLoading(false);
                   }
                 }}
-                className="w-full min-h-[48px] rounded-2xl bg-white hover:bg-[#F3F9F5] border-2 border-[#183D2C] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-[#183D2C] flex items-center justify-center gap-2.5 shadow-sm transition-colors disabled:opacity-50"
+                className="m3-pill-secondary w-full min-h-[48px] rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-center gap-2.5 disabled:opacity-50"
               >
                 <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24">
                   <path
@@ -303,15 +306,15 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                 </svg>
                 <span>Fortsätt med Google (Säker Firebase-inloggning)</span>
               </button>
-              <div className="flex items-center gap-2 text-[11px] text-[#54685C]">
-                <div className="h-px flex-1 bg-[#DCEAE1]" />
+              <div className="flex items-center gap-2 text-[11px] text-[var(--m3-text-muted)]">
+                <div className="h-px flex-1 bg-[var(--m3-card-border)]" />
                 <span>eller med e-post & lösenord</span>
-                <div className="h-px flex-1 bg-[#DCEAE1]" />
+                <div className="h-px flex-1 bg-[var(--m3-card-border)]" />
               </div>
             </>
           )}
 
-          <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#EBF3EE] rounded-2xl border border-[#DCEAE1]">
+          <div className="m3-segmented-track grid grid-cols-2 gap-1.5 p-1 rounded-full">
             <button
               type="button"
               onClick={() => {
@@ -319,10 +322,10 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                 setStep(1);
                 setErrorMsg(null);
               }}
-              className={`min-h-[42px] rounded-xl text-xs font-extrabold transition-colors ${
+              className={`min-h-[40px] rounded-full text-xs font-bold transition-all ${
                 mode === 'register'
-                  ? 'bg-[#183D2C] text-white shadow-xs'
-                  : 'text-[#2E4035] hover:text-[#141E18]'
+                  ? 'm3-pill-primary'
+                  : 'text-[var(--m3-text-muted)] hover:text-[var(--m3-text)]'
               }`}
             >
               Skapa konto
@@ -333,10 +336,10 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                 setMode('login');
                 setErrorMsg(null);
               }}
-              className={`min-h-[42px] rounded-xl text-xs font-extrabold transition-colors ${
+              className={`min-h-[40px] rounded-full text-xs font-bold transition-all ${
                 mode === 'login'
-                  ? 'bg-[#183D2C] text-white shadow-xs'
-                  : 'text-[#2E4035] hover:text-[#141E18]'
+                  ? 'm3-pill-primary'
+                  : 'text-[var(--m3-text-muted)] hover:text-[var(--m3-text)]'
               }`}
             >
               Logga in
@@ -346,41 +349,41 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
 
         <div className="p-6">
           {errorMsg && (
-            <div className="mb-4 rounded-2xl bg-[#FADAD8] border border-[#E2A9A5] px-4 py-3 text-xs font-bold text-[#9E2A2B]">
+            <div className="mb-4 rounded-2xl bg-[#FADAD8] border border-[#E8B2AE] px-4 py-3 text-xs font-bold text-[#9E2A2B]">
               {errorMsg}
             </div>
           )}
 
           {mode === 'register' && step === 1 && (
             <form onSubmit={handleNextStep} className="space-y-4">
-              <div className="flex items-center justify-between text-xs text-[#54685C] pb-1">
-                <span className="font-bold text-[#183D2C]">Steg 1 av 2 · Konto & lösenord</span>
+              <div className="flex items-center justify-between text-xs text-[var(--m3-text-muted)] pb-1">
+                <span className="font-bold text-[var(--m3-primary)]">Steg 1 av 2 · Konto & lösenord</span>
                 <span>Nästa: Din profil</span>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2E4035] mb-1.5">
+                <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1.5">
                   Välj din e-postadress
                 </label>
                 <div className="relative">
-                  <Mail className="h-4 w-4 text-[#54685C] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Mail className="h-4 w-4 text-[var(--m3-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="din.mejl@exempel.se"
-                    className="w-full min-h-[46px] rounded-2xl bg-[#F6FBF7] border border-[#CDE0D4] pl-10 pr-4 py-2.5 text-sm text-[#141E18] focus:outline-none focus:border-[#183D2C]"
+                    className="m3-input w-full min-h-[46px] rounded-2xl pl-10 pr-4 py-2.5 text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2E4035] mb-1.5">
+                <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1.5">
                   Välj ett lösenord
                 </label>
                 <div className="relative">
-                  <Lock className="h-4 w-4 text-[#54685C] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Lock className="h-4 w-4 text-[var(--m3-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     required
@@ -388,12 +391,12 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Minst 4 tecken"
-                    className="w-full min-h-[46px] rounded-2xl bg-[#F6FBF7] border border-[#CDE0D4] pl-10 pr-11 py-2.5 text-sm text-[#141E18] focus:outline-none focus:border-[#183D2C]"
+                    className="m3-input w-full min-h-[46px] rounded-2xl pl-10 pr-11 py-2.5 text-sm"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((p) => !p)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#54685C] hover:text-[#183D2C] p-1"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--m3-text-muted)] hover:text-[var(--m3-primary)] p-1"
                     aria-label="Visa eller dölj lösenord"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -403,7 +406,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
 
               <button
                 type="submit"
-                className="w-full min-h-[48px] rounded-2xl bg-[#183D2C] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#0F291E] transition-colors shadow-md"
+                className="m3-pill-primary w-full min-h-[48px] rounded-full px-6 py-3 text-sm font-bold"
               >
                 Fortsätt till din profil →
               </button>
@@ -412,19 +415,19 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
 
           {mode === 'register' && step === 2 && (
             <form onSubmit={handleSubmitRegister} className="space-y-4">
-              <div className="flex items-center justify-between text-xs text-[#54685C] pb-1">
-                <span className="font-bold text-[#183D2C]">Steg 2 av 2 · Skapa din profil</span>
+              <div className="flex items-center justify-between text-xs text-[var(--m3-text-muted)] pb-1">
+                <span className="font-bold text-[var(--m3-primary)]">Steg 2 av 2 · Skapa din profil</span>
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="text-[#183D2C] font-bold hover:underline"
+                  className="text-[var(--m3-primary)] font-bold hover:underline"
                 >
                   ← Ändra mejl/lösenord
                 </button>
               </div>
 
               {/* Optional Profile Picture Picker */}
-              <div className="flex flex-col items-center gap-3 rounded-2xl bg-[#F6FBF7] border border-[#DCEAE1] p-4">
+              <div className="m3-tactile-card flex flex-col items-center gap-3 rounded-[22px] p-4">
                 <UserAvatarBubble
                   name={name || email || 'Hem'}
                   avatarDataUrl={avatarDataUrl}
@@ -445,7 +448,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="min-h-[38px] rounded-xl bg-white border border-[#CDE0D4] px-3.5 py-1.5 text-xs font-bold text-[#183D2C] hover:bg-[#E4F3EA] flex items-center gap-1.5"
+                    className="m3-pill-secondary min-h-[38px] rounded-full px-4 py-1.5 text-xs font-bold flex items-center gap-1.5"
                   >
                     <Camera className="h-3.5 w-3.5" />
                     <span>{avatarDataUrl ? 'Byt profilbild' : 'Välj profilbild (frivilligt)'}</span>
@@ -454,7 +457,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                     <button
                       type="button"
                       onClick={() => setAvatarDataUrl(undefined)}
-                      className="min-h-[38px] rounded-xl bg-white border border-[#E2A9A5] px-3 py-1.5 text-xs font-bold text-[#9E2A2B] hover:bg-[#FADAD8]"
+                      className="m3-pill-danger-tonal min-h-[38px] rounded-full px-4 py-1.5 text-xs font-bold"
                     >
                       Ta bort bild
                     </button>
@@ -463,7 +466,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
 
                 {!avatarDataUrl && (
                   <div className="flex items-center gap-2 pt-1">
-                    <span className="text-[11px] text-[#54685C]">Färg:</span>
+                    <span className="text-[11px] text-[var(--m3-text-muted)]">Färg:</span>
                     {AVATAR_COLORS.map((c) => (
                       <button
                         key={c.hex}
@@ -471,7 +474,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                         onClick={() => setAvatarColor(c.hex)}
                         style={{ backgroundColor: c.hex }}
                         className={`h-6 w-6 rounded-full border-2 transition-transform ${
-                          avatarColor === c.hex ? 'border-[#141E18] scale-110' : 'border-white'
+                          avatarColor === c.hex ? 'border-[var(--m3-text)] scale-110' : 'border-white'
                         }`}
                         title={c.label}
                       />
@@ -481,24 +484,24 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2E4035] mb-1.5">
+                <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1.5">
                   Ditt namn
                 </label>
                 <div className="relative">
-                  <UserIcon className="h-4 w-4 text-[#54685C] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <UserIcon className="h-4 w-4 text-[var(--m3-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="t.ex. Filip Carlberg"
-                    className="w-full min-h-[46px] rounded-2xl bg-[#F6FBF7] border border-[#CDE0D4] pl-10 pr-4 py-2.5 text-sm text-[#141E18] focus:outline-none focus:border-[#183D2C]"
+                    className="m3-input w-full min-h-[46px] rounded-2xl pl-10 pr-4 py-2.5 text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2E4035] mb-1.5">
+                <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1.5">
                   Roll eller titel i profilen (frivilligt)
                 </label>
                 <input
@@ -506,14 +509,14 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                   value={roleTitle}
                   onChange={(e) => setRoleTitle(e.target.value)}
                   placeholder="t.ex. Familj, Partner, Pappa, Mamma..."
-                  className="w-full min-h-[44px] rounded-2xl bg-[#F6FBF7] border border-[#CDE0D4] px-4 py-2 text-sm text-[#141E18] focus:outline-none focus:border-[#183D2C]"
+                  className="m3-input w-full min-h-[44px] rounded-2xl px-4 py-2 text-sm"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full min-h-[48px] rounded-2xl bg-[#183D2C] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#0F291E] transition-colors shadow-md disabled:opacity-60"
+                className="m3-pill-primary w-full min-h-[48px] rounded-full px-6 py-3 text-sm font-bold disabled:opacity-60"
               >
                 {loading ? 'Skapar ditt konto...' : 'Slutför & öppna Hem'}
               </button>
@@ -523,40 +526,40 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
           {mode === 'login' && (
             <form onSubmit={handleSubmitLogin} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[#2E4035] mb-1.5">
+                <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1.5">
                   E-postadress
                 </label>
                 <div className="relative">
-                  <Mail className="h-4 w-4 text-[#54685C] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Mail className="h-4 w-4 text-[var(--m3-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="din.mejl@exempel.se"
-                    className="w-full min-h-[46px] rounded-2xl bg-[#F6FBF7] border border-[#CDE0D4] pl-10 pr-4 py-2.5 text-sm text-[#141E18] focus:outline-none focus:border-[#183D2C]"
+                    className="m3-input w-full min-h-[46px] rounded-2xl pl-10 pr-4 py-2.5 text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2E4035] mb-1.5">
+                <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1.5">
                   Lösenord
                 </label>
                 <div className="relative">
-                  <Lock className="h-4 w-4 text-[#54685C] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Lock className="h-4 w-4 text-[var(--m3-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Ditt lösenord"
-                    className="w-full min-h-[46px] rounded-2xl bg-[#F6FBF7] border border-[#CDE0D4] pl-10 pr-11 py-2.5 text-sm text-[#141E18] focus:outline-none focus:border-[#183D2C]"
+                    className="m3-input w-full min-h-[46px] rounded-2xl pl-10 pr-11 py-2.5 text-sm"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((p) => !p)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#54685C] hover:text-[#183D2C] p-1"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--m3-text-muted)] hover:text-[var(--m3-primary)] p-1"
                     aria-label="Visa eller dölj lösenord"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -567,7 +570,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full min-h-[48px] rounded-2xl bg-[#183D2C] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#0F291E] transition-colors shadow-md disabled:opacity-60"
+                className="m3-pill-primary w-full min-h-[48px] rounded-full px-6 py-3 text-sm font-bold disabled:opacity-60"
               >
                 {loading ? 'Loggar in...' : 'Logga in'}
               </button>
@@ -576,12 +579,12 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
 
           {/* In-App PWA Install Prompt for iOS Safari & Android Chrome */}
           {!isInstalled && (
-            <div className="mt-5 pt-4 border-t border-[#DCEAE1]">
+            <div className="mt-5 pt-4 border-t border-[var(--m3-card-border)]">
               {isInstallable ? (
                 <button
                   type="button"
                   onClick={install}
-                  className="w-full min-h-[42px] rounded-2xl bg-[#E4F3EA] border border-[#CDE0D4] px-4 py-2.5 text-xs font-extrabold text-[#183D2C] hover:bg-[#D8F3E3] flex items-center justify-center gap-2"
+                  className="m3-tonal-pill-cta w-full min-h-[42px] rounded-full px-4 py-2.5 text-xs font-bold flex items-center justify-center gap-2"
                 >
                   <Download className="h-4 w-4" />
                   <span>Installera Hem som app på hemskärmen</span>
@@ -590,7 +593,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowIOSGuide((v) => !v)}
-                  className="w-full min-h-[42px] rounded-2xl bg-[#E4F3EA] border border-[#CDE0D4] px-4 py-2.5 text-xs font-extrabold text-[#183D2C] hover:bg-[#D8F3E3] flex items-center justify-center gap-2"
+                  className="m3-tonal-pill-cta w-full min-h-[42px] rounded-full px-4 py-2.5 text-xs font-bold flex items-center justify-center gap-2"
                 >
                   <Smartphone className="h-4 w-4" />
                   <span>
@@ -602,12 +605,12 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
               )}
 
               {showIOSGuide && (
-                <div className="mt-2.5 rounded-2xl bg-[#F6FBF7] border border-[#CDE0D4] p-3.5 text-xs text-[#2E4035] space-y-1.5">
-                  <div className="font-extrabold text-[#183D2C] flex items-center gap-1.5">
+                <div className="m3-tactile-card mt-2.5 rounded-[20px] p-3.5 text-xs text-[var(--m3-text)] space-y-1.5">
+                  <div className="font-bold text-[var(--m3-primary)] flex items-center gap-1.5">
                     <Share className="h-3.5 w-3.5" />
                     <span>Så installerar du Hem på iPhone (Safari):</span>
                   </div>
-                  <ol className="list-decimal pl-4 space-y-1">
+                  <ol className="list-decimal pl-4 space-y-1 text-[var(--m3-text-muted)]">
                     <li>Tryck på <strong>Dela-knappen</strong> (fyrkant med pil uppåt) i Safari.</li>
                     <li>Skrolla ner och välj <strong>Lägg till på hemskärmen</strong>.</li>
                     <li>Öppna <strong>Hem</strong> direkt från hemskärmen i fullskärm!</li>
@@ -1148,10 +1151,10 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-xl max-h-[90vh] flex flex-col rounded-3xl bg-[#F6FBF7] border border-[#CDE0D4] shadow-2xl overflow-hidden"
+        className="m3-modal-panel w-full max-w-xl max-h-[90vh] flex flex-col rounded-[28px] overflow-hidden"
       >
         {/* Top Profile Header */}
-        <div className="bg-[#183D2C] px-6 py-5 text-white flex items-center justify-between gap-4 shrink-0">
+        <div className="m3-hero-surface px-6 py-5 text-white flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3.5 min-w-0">
             <UserAvatarBubble
               name={account.name}
@@ -1162,15 +1165,15 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
             />
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h2 className="text-lg font-extrabold truncate">{account.name}</h2>
+                <h2 className="font-display text-lg font-extrabold truncate">{account.name}</h2>
                 {account.roleTitle && (
-                  <span className="text-xs text-[#A6F2C6] font-semibold truncate">
+                  <span className="text-xs text-white/85 font-semibold truncate">
                     · {account.roleTitle}
                   </span>
                 )}
               </div>
-              <p className="text-xs text-[#CDE8D8] truncate">{account.email}</p>
-              <p className="mt-0.5 text-[11px] text-[#A6F2C6] font-semibold">
+              <p className="text-xs text-white/80 truncate">{account.email}</p>
+              <p className="mt-0.5 text-[11px] text-white/90 font-semibold">
                 {activeSharedCount > 0
                   ? `Delar utvalda sidor med ${activeSharedCount} ${
                       activeSharedCount === 1 ? 'person' : 'personer'
@@ -1183,23 +1186,23 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 shrink-0"
+            className="m3-hero-weather-glass flex h-10 w-10 items-center justify-center rounded-full text-white hover:bg-white/20 shrink-0 transition-colors"
             aria-label="Stäng profilmeny"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Navigation Tabs inside Profile Menu (Material 3 Expressive Segmented Pills) */}
+        {/* Navigation Tabs inside Profile Menu */}
         <div className="px-6 pt-4 shrink-0">
-          <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#E4F3EA] rounded-full border border-[#CDE0D4]">
+          <div className="m3-segmented-track grid grid-cols-2 gap-1.5 p-1 rounded-full">
             <button
               type="button"
               onClick={() => setTab('sharing')}
-              className={`min-h-[42px] rounded-full text-xs font-extrabold flex items-center justify-center gap-2 transition-all ${
+              className={`min-h-[42px] rounded-full text-xs font-bold flex items-center justify-center gap-2 transition-all ${
                 tab === 'sharing'
-                  ? 'bg-[#183D2C] text-white shadow-xs'
-                  : 'text-[#183D2C] hover:bg-white/60'
+                  ? 'm3-pill-primary'
+                  : 'text-[var(--m3-text-muted)] hover:text-[var(--m3-text)]'
               }`}
             >
               <Users className="h-4 w-4" />
@@ -1208,10 +1211,10 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
             <button
               type="button"
               onClick={() => setTab('profile')}
-              className={`min-h-[42px] rounded-full text-xs font-extrabold flex items-center justify-center gap-2 transition-all ${
+              className={`min-h-[42px] rounded-full text-xs font-bold flex items-center justify-center gap-2 transition-all ${
                 tab === 'profile'
-                  ? 'bg-[#183D2C] text-white shadow-xs'
-                  : 'text-[#183D2C] hover:bg-white/60'
+                  ? 'm3-pill-primary'
+                  : 'text-[var(--m3-text-muted)] hover:text-[var(--m3-text)]'
               }`}
             >
               <UserIcon className="h-4 w-4" />
@@ -1221,7 +1224,14 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
         </div>
 
         {statusMessage && (
-          <div className="mx-6 mt-3 rounded-2xl bg-[#D8F3E3] border border-[#8CE6B4] px-4 py-2.5 text-xs font-bold text-[#183D2C] flex items-center gap-2 shrink-0">
+          <div
+            className="mx-6 mt-3 rounded-2xl border px-4 py-2.5 text-xs font-bold flex items-center gap-2 shrink-0"
+            style={{
+              backgroundColor: 'var(--m3-cta-tonal-bg)',
+              borderColor: 'var(--m3-card-border)',
+              color: 'var(--m3-cta-tonal-text)',
+            }}
+          >
             <Check className="h-4 w-4 shrink-0" />
             <span>{statusMessage}</span>
           </div>
@@ -1235,22 +1245,26 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <h3 className="text-sm font-extrabold text-[#141E18]">
+                    <h3 className="font-display text-sm font-extrabold text-[var(--m3-text)]">
                       Mina vänner & familj ({connections.length})
                     </h3>
-                    <p className="text-[11px] text-[#54685C]">
+                    <p className="text-[11px] text-[var(--m3-text-muted)]">
                       Tryck på den fällbara menyn under en person för att välja vilka sidor ni delar.
                     </p>
                   </div>
                 </div>
 
                 {connections.length === 0 ? (
-                  <div className="rounded-3xl bg-white border border-[#DCEAE1] p-6 text-center space-y-1">
-                    <Share2 className="h-6 w-6 text-[#54685C] mx-auto mb-1" />
-                    <p className="text-xs font-bold text-[#141E18]">
+                  <div className="m3-tactile-card rounded-[24px] p-6 text-center space-y-1.5">
+                    <div className="mx-auto flex justify-center mb-1">
+                      <ScallopedBadge color="var(--m3-scallop-calendar)" size={44}>
+                        <Share2 className="h-4.5 w-4.5 text-white" />
+                      </ScallopedBadge>
+                    </div>
+                    <p className="font-display text-xs font-bold text-[var(--m3-text)]">
                       Inga vänner eller familjemedlemmar tillagda ännu
                     </p>
-                    <p className="text-xs text-[#54685C]">
+                    <p className="text-xs text-[var(--m3-text-muted)]">
                       Alla sidor i appen fungerar som vanligt och är helt privata för dig. Bjud in familj eller vänner nedan och välj vilka sidor du vill dela!
                     </p>
                   </div>
@@ -1274,11 +1288,14 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                       return (
                         <div
                           key={conn.email}
-                          className={`rounded-3xl border p-4 transition-colors space-y-3 ${
+                          className="m3-tactile-card rounded-[24px] p-4 transition-all space-y-3"
+                          style={
                             anyOn
-                              ? 'bg-white border-[#183D2C] shadow-xs'
-                              : 'bg-white/80 border-[#DCEAE1]'
-                          }`}
+                              ? {
+                                  borderColor: 'var(--m3-primary)',
+                                }
+                              : undefined
+                          }
                         >
                           {/* Top Row: Person Info + Master "Alla sidor" Switch + Remove */}
                           <div className="flex items-center justify-between gap-3">
@@ -1292,17 +1309,17 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                               />
                               <div className="min-w-0">
                                 <div className="flex items-center gap-2 flex-wrap">
-                                  <span className="text-sm font-extrabold text-[#141E18] truncate">
+                                  <span className="font-display text-sm font-extrabold text-[var(--m3-text)] truncate">
                                     {conn.name}
                                   </span>
-                                  <span className="text-[10px] font-semibold text-[#54685C]">
+                                  <span className="text-[10px] font-semibold text-[var(--m3-text-muted)]">
                                     ·{' '}
                                     {isRegistered
                                       ? 'Registrerad i Hem'
                                       : 'Inväntar registrering'}
                                   </span>
                                 </div>
-                                <div className="text-xs text-[#54685C] truncate">
+                                <div className="text-xs text-[var(--m3-text-muted)] truncate">
                                   {conn.email}
                                 </div>
                               </div>
@@ -1318,9 +1335,12 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                                   onClick={() =>
                                     handleToggleShareAllForConnection(conn.email)
                                   }
-                                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
-                                    allOn ? 'bg-[#183D2C]' : 'bg-[#CBD8D0]'
-                                  }`}
+                                  style={{
+                                    backgroundColor: allOn
+                                      ? 'var(--m3-secondary)'
+                                      : 'var(--m3-card-border)',
+                                  }}
+                                  className="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors"
                                   title="Slå på eller av alla sidor samtidigt för denna person"
                                 >
                                   <span
@@ -1329,7 +1349,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                                     }`}
                                   />
                                 </button>
-                                <span className="mt-1 text-[10px] font-extrabold text-[#54685C]">
+                                <span className="mt-1 text-[10px] font-bold text-[var(--m3-text-muted)]">
                                   Alla sidor
                                 </span>
                               </div>
@@ -1337,7 +1357,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleRemoveConnection(conn.email)}
-                                className="flex h-9 w-9 items-center justify-center rounded-full text-[#6A7F72] hover:bg-[#FADAD8] hover:text-[#9E2A2B]"
+                                className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--m3-text-muted)] hover:bg-[#FADAD8] hover:text-[#9E2A2B] transition-colors"
                                 title="Ta bort person"
                               >
                                 <Trash2 className="h-4 w-4" />
@@ -1345,8 +1365,11 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                             </div>
                           </div>
 
-                          {/* Collapsible Per-Page Menu Trigger (Fällbar meny per person) */}
-                          <div className="pt-2.5 border-t border-[#EBF2EE]">
+                          {/* Collapsible Per-Page Menu Trigger */}
+                          <div
+                            className="pt-2.5 border-t"
+                            style={{ borderColor: 'var(--m3-card-border)' }}
+                          >
                             <button
                               type="button"
                               onClick={() =>
@@ -1356,13 +1379,13 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                                 }))
                               }
                               aria-expanded={isExpanded}
-                              className="w-full rounded-2xl bg-[#F4F8F5] hover:bg-[#E4F3EA] border border-[#CDE0D4] px-3.5 py-2.5 flex items-center justify-between gap-2 text-left transition-colors"
+                              className="m3-list-row w-full rounded-[18px] px-3.5 py-2.5 flex items-center justify-between gap-2 text-left transition-all hover:brightness-98"
                             >
                               <div className="min-w-0 flex-1">
-                                <div className="text-xs font-extrabold text-[#183D2C] truncate">
+                                <div className="text-xs font-extrabold text-[var(--m3-text)] truncate">
                                   Välj vilka sidor du delar med {firstName}
                                 </div>
-                                <div className="mt-0.5 text-[11px] font-semibold text-[#54685C] truncate">
+                                <div className="mt-0.5 text-[11px] font-semibold text-[var(--m3-text-muted)] truncate">
                                   {sharedPagesList.length === 0
                                     ? 'Inga sidor delas just nu (helt privat)'
                                     : allOn
@@ -1374,10 +1397,13 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                               </div>
 
                               <div className="flex items-center gap-2 shrink-0">
-                                <span className="rounded-full bg-[#183D2C] text-white px-2.5 py-1 text-[10px] font-extrabold">
+                                <span
+                                  className="rounded-full text-white px-2.5 py-1 text-[10px] font-bold"
+                                  style={{ backgroundColor: 'var(--m3-primary)' }}
+                                >
                                   {sharedPagesList.length} av {SHAREABLE_PAGE_OPTIONS.length}
                                 </span>
-                                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white border border-[#CDE0D4] text-[#183D2C]">
+                                <span className="m3-pill-secondary flex h-7 w-7 items-center justify-center rounded-full">
                                   <ChevronDown
                                     className={`h-4 w-4 transition-transform duration-200 ${
                                       isExpanded ? 'rotate-180' : ''
@@ -1401,27 +1427,38 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                                           page.id
                                         )
                                       }
-                                      className={`rounded-2xl border px-3 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none transition-colors ${
+                                      className="m3-list-row rounded-[18px] px-3 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none transition-all"
+                                      style={
                                         isShared
-                                          ? 'bg-[#EAF5EE] border-[#183D2C] text-[#141E18]'
-                                          : 'bg-[#F8FBF9] border-[#DCEAE1] text-[#54685C] hover:bg-[#F1F7F3]'
-                                      }`}
+                                          ? {
+                                              borderColor: 'var(--m3-primary)',
+                                              backgroundColor: 'var(--m3-cta-tonal-bg)',
+                                            }
+                                          : undefined
+                                      }
                                     >
                                       <div className="flex items-center gap-2.5 min-w-0">
                                         <span
-                                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
+                                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
+                                          style={
                                             isShared
-                                              ? 'bg-[#183D2C] text-white'
-                                              : 'bg-[#E2ECE6] text-[#54685C]'
-                                          }`}
+                                              ? {
+                                                  backgroundColor: 'var(--m3-primary)',
+                                                  color: '#FFFFFF',
+                                                }
+                                              : {
+                                                  backgroundColor: 'var(--m3-surface-soft)',
+                                                  color: 'var(--m3-text-muted)',
+                                                }
+                                          }
                                         >
                                           {page.icon}
                                         </span>
                                         <div className="min-w-0">
-                                          <div className="text-xs font-extrabold truncate">
+                                          <div className="text-xs font-bold text-[var(--m3-text)] truncate">
                                             {page.label}
                                           </div>
-                                          <div className="text-[10px] opacity-80 truncate">
+                                          <div className="text-[10px] text-[var(--m3-text-muted)] truncate">
                                             {isShared ? 'Delas i realtid' : 'Privat för er'}
                                           </div>
                                         </div>
@@ -1438,9 +1475,12 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                                             page.id
                                           );
                                         }}
-                                        className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-                                          isShared ? 'bg-[#183D2C]' : 'bg-[#CBD8D0]'
-                                        }`}
+                                        style={{
+                                          backgroundColor: isShared
+                                            ? 'var(--m3-secondary)'
+                                            : 'var(--m3-card-border)',
+                                        }}
+                                        className="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors"
                                       >
                                         <span
                                           className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-2xs transition-transform ${
@@ -1461,30 +1501,30 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                 )}
               </div>
 
-              {/* Compact Collapsible Action Row: Bjud in person + Status per sida + Dela privat innehåll */}
+              {/* Compact Collapsible Action Row */}
               <div className="space-y-2.5">
                 {/* 1. Collapsible Add Friend / Family Member Section */}
-                <div className="rounded-3xl bg-white border border-[#DCEAE1] overflow-hidden shadow-2xs">
+                <div className="m3-tactile-card rounded-[24px] overflow-hidden">
                   <button
                     type="button"
                     onClick={() => setShowAddFriendForm((prev) => !prev)}
                     aria-expanded={showAddFriendForm}
-                    className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F6FBF7] transition-colors"
+                    className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left transition-colors hover:bg-[var(--m3-surface-soft)]"
                   >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#D8F3E3] text-[#183D2C] shrink-0">
-                        <UserPlus className="h-4 w-4" />
-                      </div>
+                    <div className="flex items-center gap-3 min-w-0">
+                      <ScallopedBadge color="var(--m3-scallop-shopping)" size={38}>
+                        <UserPlus className="h-4 w-4 text-white" />
+                      </ScallopedBadge>
                       <div className="min-w-0">
-                        <div className="text-xs font-extrabold text-[#141E18] truncate">
+                        <div className="font-display text-xs font-extrabold text-[var(--m3-text)] truncate">
                           Bjud in / lägg till ny person
                         </div>
-                        <div className="text-[11px] text-[#54685C] truncate">
+                        <div className="text-[11px] text-[var(--m3-text-muted)] truncate">
                           Lägg till familj eller vänner via e-post
                         </div>
                       </div>
                     </div>
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F4F8F5] border border-[#CDE0D4] text-[#183D2C] shrink-0">
+                    <span className="m3-pill-secondary flex h-7 w-7 items-center justify-center rounded-full shrink-0">
                       <ChevronDown
                         className={`h-4 w-4 transition-transform duration-200 ${
                           showAddFriendForm ? 'rotate-180' : ''
@@ -1496,17 +1536,18 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                   {showAddFriendForm && (
                     <form
                       onSubmit={handleAddConnection}
-                      className="px-4 pb-4 pt-2 border-t border-[#EBF2EE] space-y-3"
+                      className="px-4 pb-4 pt-3 border-t space-y-3"
+                      style={{ borderColor: 'var(--m3-card-border)' }}
                     >
                       {friendError && (
-                        <div className="rounded-xl bg-[#FADAD8] px-3 py-2 text-xs font-bold text-[#9E2A2B]">
+                        <div className="rounded-2xl bg-[#FADAD8] px-3.5 py-2 text-xs font-bold text-[#9E2A2B]">
                           {friendError}
                         </div>
                       )}
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div>
-                          <label className="block text-[11px] font-bold text-[#2E4035] mb-1">
+                          <label className="block text-[11px] font-bold text-[var(--m3-text-muted)] mb-1">
                             Personens e-postadress *
                           </label>
                           <input
@@ -1515,11 +1556,11 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                             value={friendEmailInput}
                             onChange={(e) => setFriendEmailInput(e.target.value)}
                             placeholder="namn@exempel.se"
-                            className="w-full min-h-[42px] rounded-xl bg-[#F6FBF7] border border-[#CDE0D4] px-3.5 py-2 text-xs text-[#141E18]"
+                            className="m3-input w-full min-h-[42px] rounded-2xl px-3.5 py-2 text-xs"
                           />
                         </div>
                         <div>
-                          <label className="block text-[11px] font-bold text-[#2E4035] mb-1">
+                          <label className="block text-[11px] font-bold text-[var(--m3-text-muted)] mb-1">
                             Namn (hämtas automatiskt om registrerad)
                           </label>
                           <input
@@ -1527,15 +1568,15 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                             value={friendNameInput}
                             onChange={(e) => setFriendNameInput(e.target.value)}
                             placeholder="t.ex. Partner / Vän"
-                            className="w-full min-h-[42px] rounded-xl bg-[#F6FBF7] border border-[#CDE0D4] px-3.5 py-2 text-xs text-[#141E18]"
+                            className="m3-input w-full min-h-[42px] rounded-2xl px-3.5 py-2 text-xs"
                           />
                         </div>
                       </div>
 
-                      {/* Choose which pages to share with this new person */}
+                      {/* Choose which pages to share */}
                       <div className="space-y-2 pt-1">
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-extrabold text-[#2E4035]">
+                          <span className="text-[11px] font-extrabold text-[var(--m3-text)]">
                             Välj sidor att dela med personen:
                           </span>
                           <button
@@ -1552,7 +1593,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                                 photos: nextVal,
                               });
                             }}
-                            className="text-[11px] font-bold text-[#183D2C] hover:underline"
+                            className="text-[11px] font-bold text-[var(--m3-primary)] hover:underline"
                           >
                             {allNewConnSelected ? 'Avmarkera alla sidor' : 'Välj alla sidor'}
                           </button>
@@ -1571,10 +1612,8 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                                     [page.id]: !prev[page.id],
                                   }))
                                 }
-                                className={`min-h-[36px] rounded-full border px-3 py-1.5 text-left text-[11px] font-bold flex items-center justify-between gap-1.5 transition-colors ${
-                                  active
-                                    ? 'bg-[#183D2C] text-white border-[#183D2C]'
-                                    : 'bg-[#F6FBF7] text-[#54685C] border-[#DCEAE1]'
+                                className={`min-h-[36px] rounded-full px-3 py-1.5 text-left text-[11px] font-bold flex items-center justify-between gap-1.5 transition-all ${
+                                  active ? 'm3-pill-primary' : 'm3-pill-secondary'
                                 }`}
                               >
                                 <span className="truncate">{page.label}</span>
@@ -1588,7 +1627,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                       <div className="flex justify-end pt-1">
                         <button
                           type="submit"
-                          className="min-h-[40px] rounded-full bg-[#183D2C] px-5 py-2 text-xs font-extrabold text-white hover:bg-[#0F291E] flex items-center gap-1.5 whitespace-nowrap"
+                          className="m3-pill-primary min-h-[42px] rounded-full px-5 py-2 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap"
                         >
                           <UserPlus className="h-3.5 w-3.5" />
                           <span>Lägg till person</span>
@@ -1599,18 +1638,18 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                 </div>
 
                 {/* 2. Collapsible Per-Page Privacy vs Shared Summary Box */}
-                <div className="rounded-3xl bg-[#F0F7F3] border border-[#CDE0D4] overflow-hidden">
+                <div className="m3-tactile-card rounded-[24px] overflow-hidden">
                   <button
                     type="button"
                     onClick={() => setShowPageStatusSummary((prev) => !prev)}
                     aria-expanded={showPageStatusSummary}
-                    className="w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-[#E4F3EA] transition-colors"
+                    className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[var(--m3-surface-soft)] transition-colors"
                   >
-                    <div className="flex items-center gap-2 text-xs font-extrabold text-[#183D2C]">
-                      <Lock className="h-3.5 w-3.5 shrink-0" />
+                    <div className="flex items-center gap-2.5 text-xs font-extrabold text-[var(--m3-text)]">
+                      <Lock className="h-4 w-4 text-[var(--m3-primary)] shrink-0" />
                       <span>Status per sida i din app (Delat eller Privat)</span>
                     </div>
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white border border-[#CDE0D4] text-[#183D2C] shrink-0">
+                    <span className="m3-pill-secondary flex h-7 w-7 items-center justify-center rounded-full shrink-0">
                       <ChevronDown
                         className={`h-4 w-4 transition-transform duration-200 ${
                           showPageStatusSummary ? 'rotate-180' : ''
@@ -1620,7 +1659,10 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                   </button>
 
                   {showPageStatusSummary && (
-                    <div className="px-4 pb-4 pt-2 border-t border-[#DCEAE1] space-y-3">
+                    <div
+                      className="px-4 pb-4 pt-3 border-t space-y-3"
+                      style={{ borderColor: 'var(--m3-card-border)' }}
+                    >
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                         {SHAREABLE_PAGE_OPTIONS.map((page) => {
                           const sharedPeople = connections
@@ -1630,17 +1672,17 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                           return (
                             <div
                               key={page.id}
-                              className="rounded-2xl bg-white border border-[#DCEAE1] px-3 py-2 flex items-center justify-between gap-2 text-xs"
+                              className="m3-list-row rounded-[16px] px-3 py-2 flex items-center justify-between gap-2 text-xs"
                             >
-                              <span className="font-bold text-[#141E18] truncate">
+                              <span className="font-bold text-[var(--m3-text)] truncate">
                                 {page.label}
                               </span>
                               {isShared ? (
-                                <span className="text-[11px] font-extrabold text-[#183D2C] truncate">
+                                <span className="text-[11px] font-bold text-[var(--m3-primary)] truncate">
                                   Delas med {sharedPeople.join(', ')}
                                 </span>
                               ) : (
-                                <span className="text-[11px] font-semibold text-[#54685C] flex items-center gap-1 shrink-0">
+                                <span className="text-[11px] font-semibold text-[var(--m3-text-muted)] flex items-center gap-1 shrink-0">
                                   <Lock className="h-3 w-3" />
                                   <span>Privat</span>
                                 </span>
@@ -1650,14 +1692,14 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                         })}
                       </div>
 
-                      <div className="rounded-2xl bg-white border border-[#CDE0D4] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <p className="text-[11px] text-[#2E4035]">
+                      <div className="m3-list-row rounded-[18px] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <p className="text-[11px] text-[var(--m3-text-muted)]">
                           Vill du föra över innehåll från dina privata sidor till den delade sidan?
                         </p>
                         <button
                           type="button"
                           onClick={handleOpenShareContentModal}
-                          className="min-h-[36px] rounded-full bg-[#183D2C] px-4 py-1.5 text-xs font-extrabold text-white hover:bg-[#0F291E] flex items-center justify-center gap-1.5 shrink-0"
+                          className="m3-pill-primary min-h-[38px] rounded-full px-4 py-1.5 text-xs font-bold flex items-center justify-center gap-1.5 shrink-0"
                         >
                           <Share2 className="h-3.5 w-3.5" />
                           <span>Dela innehåll</span>
@@ -1668,17 +1710,17 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                 </div>
               </div>
 
-              {/* Quick suggestions if other family members have already registered in the app */}
+              {/* Quick suggestions */}
               {discoverableAccounts.length > 0 && (
-                <div className="rounded-2xl bg-[#EBF4EE] border border-[#CDE0D4] p-4 space-y-2.5">
-                  <div className="text-xs font-extrabold text-[#183D2C]">
+                <div className="m3-tactile-card rounded-[24px] p-4 space-y-2.5">
+                  <div className="font-display text-xs font-extrabold text-[var(--m3-primary)]">
                     Personer som bjudit in dig — tryck för att lägga till:
                   </div>
                   <div className="space-y-2">
                     {discoverableAccounts.map((other) => (
                       <div
                         key={other.id}
-                        className="rounded-xl bg-white border border-[#DCEAE1] p-3 flex items-center justify-between gap-3"
+                        className="m3-list-row rounded-[18px] p-3 flex items-center justify-between gap-3"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <UserAvatarBubble
@@ -1689,10 +1731,10 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                             textClass="text-xs"
                           />
                           <div className="min-w-0">
-                            <div className="text-xs font-bold text-[#141E18] truncate">
+                            <div className="text-xs font-bold text-[var(--m3-text)] truncate">
                               {other.name}
                             </div>
-                            <div className="text-[11px] text-[#54685C] truncate">
+                            <div className="text-[11px] text-[var(--m3-text-muted)] truncate">
                               {other.email}
                             </div>
                           </div>
@@ -1700,7 +1742,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                         <button
                           type="button"
                           onClick={() => handleQuickAddRegisteredUser(other)}
-                          className="min-h-[36px] rounded-xl bg-[#183D2C] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#0F291E] whitespace-nowrap shrink-0"
+                          className="m3-pill-primary min-h-[36px] rounded-full px-4 py-1.5 text-xs font-bold whitespace-nowrap shrink-0"
                         >
                           + Lägg till
                         </button>
@@ -1713,7 +1755,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
           ) : (
             /* Edit My Profile Tab */
             <form onSubmit={handleSaveProfileForm} className="space-y-4">
-              <div className="flex flex-col items-center gap-3 rounded-2xl bg-white border border-[#DCEAE1] p-4">
+              <div className="m3-tactile-card flex flex-col items-center gap-3 rounded-[24px] p-5">
                 <UserAvatarBubble
                   name={name || account.name}
                   avatarDataUrl={avatarDataUrl}
@@ -1734,7 +1776,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="min-h-[38px] rounded-xl bg-[#F6FBF7] border border-[#CDE0D4] px-3.5 py-1.5 text-xs font-bold text-[#183D2C] hover:bg-[#E4F3EA] flex items-center gap-1.5"
+                    className="m3-pill-secondary min-h-[38px] rounded-full px-4 py-1.5 text-xs font-bold flex items-center gap-1.5"
                   >
                     <Camera className="h-3.5 w-3.5" />
                     <span>{avatarDataUrl ? 'Byt profilbild' : 'Ladda upp profilbild (frivilligt)'}</span>
@@ -1743,7 +1785,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setAvatarDataUrl(undefined)}
-                      className="min-h-[38px] rounded-xl bg-white border border-[#E2A9A5] px-3 py-1.5 text-xs font-bold text-[#9E2A2B] hover:bg-[#FADAD8]"
+                      className="m3-pill-danger-tonal min-h-[38px] rounded-full px-4 py-1.5 text-xs font-bold"
                     >
                       Ta bort bild
                     </button>
@@ -1752,7 +1794,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
 
                 {!avatarDataUrl && (
                   <div className="flex items-center gap-2 pt-1">
-                    <span className="text-[11px] text-[#54685C]">Profilfärg:</span>
+                    <span className="text-[11px] text-[var(--m3-text-muted)]">Profilfärg:</span>
                     {AVATAR_COLORS.map((c) => (
                       <button
                         key={c.hex}
@@ -1760,7 +1802,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                         onClick={() => setAvatarColor(c.hex)}
                         style={{ backgroundColor: c.hex }}
                         className={`h-6 w-6 rounded-full border-2 transition-transform ${
-                          avatarColor === c.hex ? 'border-[#141E18] scale-110' : 'border-white'
+                          avatarColor === c.hex ? 'border-[var(--m3-text)] scale-110' : 'border-white'
                         }`}
                         title={c.label}
                       />
@@ -1770,7 +1812,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2E4035] mb-1">
+                <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1">
                   Ditt namn
                 </label>
                 <input
@@ -1778,12 +1820,12 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full min-h-[44px] rounded-2xl bg-white border border-[#CDE0D4] px-4 py-2 text-sm text-[#141E18]"
+                  className="m3-input w-full min-h-[44px] rounded-2xl px-4 py-2 text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2E4035] mb-1">
+                <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1">
                   Roll / Status (frivilligt)
                 </label>
                 <input
@@ -1791,24 +1833,24 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                   value={roleTitle}
                   onChange={(e) => setRoleTitle(e.target.value)}
                   placeholder="t.ex. Familj, Partner, Pappa, Mamma..."
-                  className="w-full min-h-[44px] rounded-2xl bg-white border border-[#CDE0D4] px-4 py-2 text-sm text-[#141E18]"
+                  className="m3-input w-full min-h-[44px] rounded-2xl px-4 py-2 text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2E4035] mb-1">
+                <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1">
                   E-postadress (ditt konto-ID)
                 </label>
                 <input
                   type="email"
                   disabled
                   value={account.email}
-                  className="w-full min-h-[44px] rounded-2xl bg-[#EBF3EE] border border-[#CDE0D4] px-4 py-2 text-sm text-[#54685C]"
+                  className="m3-input w-full min-h-[44px] rounded-2xl px-4 py-2 text-sm opacity-70"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2E4035] mb-1">
+                <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1">
                   Byt lösenord (lämna tomt för att behålla nuvarande)
                 </label>
                 <input
@@ -1816,14 +1858,14 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Nytt lösenord (valfritt)"
-                  className="w-full min-h-[44px] rounded-2xl bg-white border border-[#CDE0D4] px-4 py-2 text-sm text-[#141E18]"
+                  className="m3-input w-full min-h-[44px] rounded-2xl px-4 py-2 text-sm"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={savingProfile}
-                className="w-full min-h-[46px] rounded-2xl bg-[#183D2C] px-6 py-2.5 text-xs font-extrabold text-white hover:bg-[#0F291E] transition-colors"
+                className="m3-pill-primary w-full min-h-[46px] rounded-full px-6 py-2.5 text-xs font-bold"
               >
                 {savingProfile ? 'Sparar profil...' : 'Spara profiländringar'}
               </button>
@@ -1832,12 +1874,18 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
         </div>
 
         {/* Footer Actions: Sync, Privacy Policy & Log out */}
-        <div className="px-6 py-4 border-t border-[#DCEAE1] bg-white flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div
+          className="px-6 py-4 border-t flex flex-wrap items-center justify-between gap-3 shrink-0"
+          style={{
+            borderColor: 'var(--m3-card-border)',
+            backgroundColor: 'var(--m3-surface-soft)',
+          }}
+        >
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={onLogout}
-              className="min-h-[40px] rounded-full border border-[#E2A9A5] bg-[#FADAD8]/50 px-4 py-2 text-xs font-bold text-[#9E2A2B] hover:bg-[#FADAD8] flex items-center gap-1.5 transition-colors"
+              className="m3-pill-danger-tonal min-h-[40px] rounded-full px-4 py-2 text-xs font-bold flex items-center gap-1.5"
             >
               <LogOut className="h-4 w-4" />
               <span>Logga ut</span>
@@ -1846,7 +1894,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
               href={`${import.meta.env.BASE_URL}integritetspolicy.html`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-semibold text-[#54685C] hover:text-[#183D2C] underline"
+              className="text-xs font-semibold text-[var(--m3-text-muted)] hover:text-[var(--m3-primary)] underline"
             >
               Integritetspolicy
             </a>
@@ -1854,7 +1902,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
               href={`${import.meta.env.BASE_URL}play-store/index.html`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-semibold text-[#54685C] hover:text-[#183D2C] underline"
+              className="text-xs font-semibold text-[var(--m3-text-muted)] hover:text-[var(--m3-primary)] underline"
             >
               Play Store-bilder
             </a>
@@ -1865,7 +1913,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
               type="button"
               onClick={onForceSync}
               disabled={isSyncing}
-              className="min-h-[40px] rounded-full bg-[#E4F3EA] border border-[#CDE0D4] px-4 py-2 text-xs font-bold text-[#183D2C] hover:bg-[#D8F3E3] flex items-center gap-1.5 transition-colors"
+              className="m3-tonal-pill-cta min-h-[40px] rounded-full px-4 py-2 text-xs font-bold flex items-center gap-1.5"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
               <span>{isSyncing ? 'Synkar...' : 'Synka nu'}</span>
@@ -1873,14 +1921,14 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[40px] rounded-full bg-[#183D2C] px-6 py-2 text-xs font-extrabold text-white hover:bg-[#0F291E] transition-colors"
+              className="m3-pill-primary min-h-[40px] rounded-full px-6 py-2 text-xs font-bold"
             >
               Klar
             </button>
           </div>
         </div>
 
-        {/* Sub-Modal 1: "Dela innehåll" (Transfer Private Content to Shared Page) */}
+        {/* Sub-Modal 1: "Dela innehåll" */}
         {showShareContentModal && (
           <div
             onClick={() => setShowShareContentModal(false)}
@@ -1888,16 +1936,16 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg max-h-[88vh] flex flex-col rounded-3xl bg-[#F6FBF7] border border-[#CDE0D4] shadow-2xl overflow-hidden"
+              className="m3-modal-panel w-full max-w-lg max-h-[88vh] flex flex-col rounded-[28px] overflow-hidden"
             >
-              <div className="bg-[#183D2C] px-5 py-4 text-white flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15">
-                    <Share2 className="h-4 w-4 text-[#A6F2C6]" />
-                  </div>
+              <div className="m3-hero-surface px-5 py-4 text-white flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <ScallopedBadge color="rgba(255,255,255,0.22)" size={40}>
+                    <Share2 className="h-4.5 w-4.5 text-white" />
+                  </ScallopedBadge>
                   <div>
-                    <h3 className="text-base font-extrabold">Dela innehåll</h3>
-                    <p className="text-[11px] text-[#CDE8D8]">
+                    <h3 className="font-display text-base font-extrabold">Dela innehåll</h3>
+                    <p className="text-[11px] text-white/85">
                       Välj vilka privata sidor som ska föras över till den delade sidan
                     </p>
                   </div>
@@ -1905,7 +1953,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowShareContentModal(false)}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+                  className="m3-hero-weather-glass flex h-9 w-9 items-center justify-center rounded-full text-white hover:bg-white/20"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -1913,7 +1961,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
 
               <div className="flex-1 overflow-y-auto p-5 space-y-4">
                 {/* Warning box */}
-                <div className="rounded-2xl bg-[#FFF8E7] border border-[#F59E0B]/50 p-3.5 flex items-start gap-3">
+                <div className="rounded-[20px] bg-[#FFF8E7] border border-[#F59E0B]/40 p-3.5 flex items-start gap-3">
                   <AlertTriangle className="h-5 w-5 text-[#B45309] shrink-0 mt-0.5" />
                   <div className="text-xs text-[#78350F] space-y-1 leading-relaxed">
                     <div className="font-extrabold text-[#92400E]">
@@ -1929,19 +1977,19 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                 </div>
 
                 {connections.length === 0 ? (
-                  <div className="rounded-2xl bg-white border border-[#DCEAE1] p-5 text-center space-y-2">
-                    <Users className="h-6 w-6 text-[#54685C] mx-auto" />
-                    <p className="text-xs font-extrabold text-[#141E18]">
+                  <div className="m3-tactile-card rounded-[22px] p-5 text-center space-y-2">
+                    <Users className="h-6 w-6 text-[var(--m3-text-muted)] mx-auto" />
+                    <p className="text-xs font-extrabold text-[var(--m3-text)]">
                       Du har inte lagt till någon person att dela med ännu
                     </p>
-                    <p className="text-xs text-[#54685C]">
-                      Stäng det här fönstret och lägg till din partner, familjemedlem eller vän under ”Bjud in / lägg till ny person i din krets” först.
+                    <p className="text-xs text-[var(--m3-text-muted)]">
+                      Stäng det här fönstret och lägg till din partner, familjemedlem eller vän under ”Bjud in / lägg till ny person” först.
                     </p>
                   </div>
                 ) : (
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-extrabold text-[#141E18]">
+                      <span className="text-xs font-extrabold text-[var(--m3-text)]">
                         Välj sidor att föra över från privat till delad:
                       </span>
                       <button
@@ -1961,7 +2009,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                           };
                           setSelectedTransferModules(next);
                         }}
-                        className="text-[11px] font-bold text-[#183D2C] hover:underline"
+                        className="text-[11px] font-bold text-[var(--m3-primary)] hover:underline"
                       >
                         {ALL_SHAREABLE_MODULES.some((m) => selectedTransferModules[m])
                           ? 'Avmarkera alla'
@@ -1986,33 +2034,42 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                               [page.id]: !prev[page.id],
                             }))
                           }
-                          className={`rounded-2xl border p-3.5 flex items-center justify-between gap-3 cursor-pointer select-none transition-colors ${
+                          className="m3-list-row rounded-[20px] p-3.5 flex items-center justify-between gap-3 cursor-pointer select-none transition-all"
+                          style={
                             checked
-                              ? 'bg-[#EAF5EE] border-[#183D2C]'
-                              : 'bg-white border-[#DCEAE1] hover:bg-[#F3F9F5]'
-                          }`}
+                              ? {
+                                  borderColor: 'var(--m3-primary)',
+                                  backgroundColor: 'var(--m3-cta-tonal-bg)',
+                                }
+                              : undefined
+                          }
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <div
-                              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border-2 transition-colors ${
-                                checked
-                                  ? 'bg-[#183D2C] border-[#183D2C] text-white'
-                                  : 'bg-white border-[#A5B8AD]'
+                              className={`m3-checkbox-box flex h-6 w-6 shrink-0 items-center justify-center rounded-lg ${
+                                checked ? 'm3-checkbox-box-checked' : ''
                               }`}
                             >
-                              {checked && <Check className="h-3.5 w-3.5" />}
+                              {checked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
                             </div>
                             <div className="min-w-0">
                               <div className="flex items-center gap-2 flex-wrap">
-                                <span className="text-xs font-extrabold text-[#141E18]">
+                                <span className="text-xs font-extrabold text-[var(--m3-text)]">
                                   {page.label}
                                 </span>
                                 <span
-                                  className={`rounded-lg px-2 py-0.5 text-[10px] font-bold ${
+                                  className="rounded-full px-2.5 py-0.5 text-[10px] font-bold"
+                                  style={
                                     isCurrentlyShared
-                                      ? 'bg-[#D8F3E3] text-[#183D2C]'
-                                      : 'bg-[#EBF2EE] text-[#54685C]'
-                                  }`}
+                                      ? {
+                                          backgroundColor: 'var(--m3-cta-tonal-bg)',
+                                          color: 'var(--m3-cta-tonal-text)',
+                                        }
+                                      : {
+                                          backgroundColor: 'var(--m3-surface-soft)',
+                                          color: 'var(--m3-text-muted)',
+                                        }
+                                  }
                                 >
                                   {isCurrentlyShared
                                     ? `Delas med ${sharedWith.join(', ')}`
@@ -2022,8 +2079,8 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                               <div
                                 className={`text-[11px] mt-0.5 ${
                                   count > 0
-                                    ? 'font-bold text-[#183D2C]'
-                                    : 'text-[#6A7F72]'
+                                    ? 'font-bold text-[var(--m3-primary)]'
+                                    : 'text-[var(--m3-text-muted)]'
                                 }`}
                               >
                                 {text}
@@ -2031,7 +2088,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                             </div>
                           </div>
 
-                          <ArrowRight className="h-4 w-4 text-[#54685C] shrink-0" />
+                          <ArrowRight className="h-4 w-4 text-[var(--m3-text-muted)] shrink-0" />
                         </div>
                       );
                     })}
@@ -2039,11 +2096,17 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                 )}
               </div>
 
-              <div className="px-5 py-4 border-t border-[#DCEAE1] bg-white flex items-center justify-end gap-2.5">
+              <div
+                className="px-5 py-4 border-t flex items-center justify-end gap-2.5"
+                style={{
+                  borderColor: 'var(--m3-card-border)',
+                  backgroundColor: 'var(--m3-surface-soft)',
+                }}
+              >
                 <button
                   type="button"
                   onClick={() => setShowShareContentModal(false)}
-                  className="min-h-[40px] rounded-xl border border-[#CDE0D4] bg-white px-4 py-2 text-xs font-bold text-[#2E4035] hover:bg-[#F6FBF7]"
+                  className="m3-pill-secondary min-h-[40px] rounded-full px-5 py-2 text-xs font-bold"
                 >
                   Avbryt
                 </button>
@@ -2055,7 +2118,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                       !ALL_SHAREABLE_MODULES.some((m) => selectedTransferModules[m])
                     }
                     onClick={handleExecuteTransferPrivateContent}
-                    className="min-h-[40px] rounded-xl bg-[#183D2C] px-5 py-2 text-xs font-extrabold text-white hover:bg-[#0F291E] disabled:opacity-50 flex items-center gap-1.5"
+                    className="m3-pill-primary min-h-[40px] rounded-full px-5 py-2 text-xs font-bold disabled:opacity-50 flex items-center gap-1.5"
                   >
                     <Share2 className="h-3.5 w-3.5" />
                     <span>
@@ -2078,24 +2141,24 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-3xl bg-white border border-[#CDE0D4] shadow-2xl overflow-hidden"
+              className="m3-modal-panel w-full max-w-md rounded-[28px] overflow-hidden"
             >
-              <div className="bg-[#183D2C] px-5 py-4 text-white flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#FDE68A]/20 text-[#FDE68A] shrink-0">
-                  <AlertTriangle className="h-5 w-5" />
-                </div>
+              <div className="m3-hero-surface px-5 py-4 text-white flex items-center gap-3">
+                <ScallopedBadge color="rgba(255,255,255,0.22)" size={42}>
+                  <AlertTriangle className="h-5 w-5 text-white" />
+                </ScallopedBadge>
                 <div>
-                  <h3 className="text-sm font-extrabold">
+                  <h3 className="font-display text-sm font-extrabold">
                     {pendingShareWarning.title}
                   </h3>
-                  <p className="text-[11px] text-[#CDE8D8]">
+                  <p className="text-[11px] text-white/85">
                     Viktig information innan du startar delningen
                   </p>
                 </div>
               </div>
 
-              <div className="p-5 space-y-3.5 text-xs text-[#2E4035]">
-                <div className="rounded-2xl bg-[#FFF8E7] border border-[#F59E0B]/50 p-3.5 space-y-1.5 leading-relaxed">
+              <div className="p-5 space-y-3.5 text-xs text-[var(--m3-text)]">
+                <div className="rounded-[20px] bg-[#FFF8E7] border border-[#F59E0B]/40 p-3.5 space-y-1.5 leading-relaxed">
                   <div className="font-extrabold text-[#92400E] flex items-center gap-1.5">
                     <AlertTriangle className="h-4 w-4 shrink-0 text-[#B45309]" />
                     <span>Det som läggs till under delning försvinner vid privat läge</span>
@@ -2105,17 +2168,23 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                   </p>
                 </div>
 
-                <div className="rounded-2xl bg-[#EAF5EE] border border-[#CDE0D4] p-3.5 space-y-1 leading-relaxed">
-                  <div className="font-extrabold text-[#183D2C]">
+                <div
+                  className="rounded-[20px] border p-3.5 space-y-1 leading-relaxed"
+                  style={{
+                    backgroundColor: 'var(--m3-cta-tonal-bg)',
+                    borderColor: 'var(--m3-card-border)',
+                  }}
+                >
+                  <div className="font-extrabold text-[var(--m3-cta-tonal-text)]">
                     Ditt privata innehåll är tryggt sparat
                   </div>
-                  <p>
+                  <p className="text-[var(--m3-text-muted)]">
                     Det du har lagt in när sidan var privat ligger kvar i förvar och kommer tillbaka så fort du slutar dela sidan. Du kan även föra över ditt privata innehåll när som helst via knappen <strong>Dela innehåll</strong> på profilsidan.
                   </p>
                 </div>
 
-                {/* Optional quick checkbox to also transfer private content right now */}
-                <label className="rounded-2xl bg-[#F6FBF7] border border-[#CDE0D4] p-3.5 flex items-start gap-3 cursor-pointer select-none">
+                {/* Tactile checkbox */}
+                <label className="m3-list-row rounded-[18px] p-3.5 flex items-start gap-3 cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={pendingShareWarning.alsoTransferPrivate}
@@ -2126,19 +2195,25 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                           : null
                       )
                     }
-                    className="mt-0.5 h-4 w-4 accent-[#183D2C] rounded"
+                    className="mt-0.5 shrink-0"
                   />
-                  <span className="text-xs font-bold text-[#141E18] leading-snug">
+                  <span className="text-xs font-bold text-[var(--m3-text)] leading-snug">
                     För även över mitt sparade privata innehåll till den delade sidan direkt
                   </span>
                 </label>
               </div>
 
-              <div className="px-5 py-4 border-t border-[#DCEAE1] bg-[#F6FBF7] flex items-center justify-end gap-2.5">
+              <div
+                className="px-5 py-4 border-t flex items-center justify-end gap-2.5"
+                style={{
+                  borderColor: 'var(--m3-card-border)',
+                  backgroundColor: 'var(--m3-surface-soft)',
+                }}
+              >
                 <button
                   type="button"
                   onClick={() => setPendingShareWarning(null)}
-                  className="min-h-[40px] rounded-xl border border-[#CDE0D4] bg-white px-4 py-2 text-xs font-bold text-[#2E4035] hover:bg-[#EBF2EE]"
+                  className="m3-pill-secondary min-h-[40px] rounded-full px-5 py-2 text-xs font-bold"
                 >
                   Avbryt
                 </button>
@@ -2151,7 +2226,7 @@ export const ProfileMenuModal: React.FC<ProfileMenuModalProps> = ({
                       await warn.onConfirm(warn.alsoTransferPrivate);
                     }
                   }}
-                  className="min-h-[40px] rounded-xl bg-[#183D2C] px-5 py-2 text-xs font-extrabold text-white hover:bg-[#0F291E]"
+                  className="m3-pill-primary min-h-[40px] rounded-full px-5 py-2 text-xs font-bold"
                 >
                   Jag förstår, starta delning
                 </button>

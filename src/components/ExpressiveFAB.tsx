@@ -157,17 +157,27 @@ export const ExpressiveFAB: React.FC<ExpressiveFABProps> = ({
                     }}
                     whileTap={{ scale: 0.94 }}
                     onClick={act.onClick}
-                    className={`origin-bottom-right min-h-[48px] rounded-full border pl-4 pr-2.5 py-1.5 shadow-lg flex items-center gap-3 whitespace-nowrap transition-colors ${
+                    className={`origin-bottom-right min-h-[48px] rounded-full pl-4.5 pr-2 py-1.5 flex items-center gap-3 whitespace-nowrap transition-all ${
                       isCurrent
-                        ? 'bg-[#183D2C] text-white border-[#183D2C] ring-2 ring-white/50'
-                        : 'm3-expressive-pill-tonal hover:brightness-95'
+                        ? 'm3-pill-primary ring-2 ring-white/60'
+                        : 'm3-topbar-pill hover:brightness-98'
                     }`}
                   >
-                    <span className="text-xs font-extrabold tracking-tight">{act.label}</span>
+                    <span className="font-display text-[13px] font-bold tracking-tight">
+                      {act.label}
+                    </span>
                     <span
                       className={`flex h-8 w-8 items-center justify-center rounded-full shadow-2xs ${
-                        isCurrent ? 'bg-white/20 text-white' : 'bg-white/85 text-[#183D2C]'
+                        isCurrent ? 'bg-white/20 text-white' : ''
                       }`}
+                      style={
+                        isCurrent
+                          ? undefined
+                          : {
+                              backgroundColor: 'var(--m3-cta-tonal-bg)',
+                              color: 'var(--m3-cta-tonal-text)',
+                            }
+                      }
                     >
                       {act.icon}
                     </span>
@@ -179,10 +189,10 @@ export const ExpressiveFAB: React.FC<ExpressiveFABProps> = ({
         </AnimatePresence>
 
         <motion.button
-          whileTap={{ scale: 0.92 }}
+          whileTap={{ scale: 0.93 }}
           onClick={() => setOpen((prev) => !prev)}
-          className={`m3-fab-button h-14 shadow-2xl flex items-center justify-center gap-2.5 whitespace-nowrap transition-all duration-200 ${
-            open ? 'w-14 px-0 rounded-full' : 'px-5 rounded-[24px]'
+          className={`m3-fab-button h-14 flex items-center justify-center gap-2.5 whitespace-nowrap transition-all duration-200 ${
+            open ? 'w-14 px-0 rounded-full' : 'px-5.5 rounded-full'
           }`}
           aria-label="FAB-meny"
         >
@@ -191,10 +201,10 @@ export const ExpressiveFAB: React.FC<ExpressiveFABProps> = ({
             transition={{ type: 'spring', stiffness: 420, damping: 22 }}
             className="flex items-center justify-center"
           >
-            <Plus className="h-6 w-6" />
+            <Plus className="h-5 w-5" strokeWidth={2.5} />
           </motion.span>
           {!open && (
-            <span className="text-xs font-extrabold tracking-tight">Meny</span>
+            <span className="font-display text-[14px] font-bold tracking-tight">Meny</span>
           )}
         </motion.button>
       </div>

@@ -236,7 +236,7 @@ const SwipeableNotifCard: React.FC<{
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-[#FADAD8]">
+    <div className="relative overflow-hidden rounded-[20px] bg-[#FADAD8]">
       <div className="absolute inset-0 flex items-center justify-between px-4 text-xs font-extrabold text-[#9E2A2B]">
         <span>Svep för att ta bort</span>
         <span>Ta bort</span>
@@ -250,18 +250,18 @@ const SwipeableNotifCard: React.FC<{
           opacity: Math.max(0.25, 1 - Math.abs(offsetX) / 260),
           transition: isDragging ? 'none' : 'transform 0.18s ease-out, opacity 0.18s ease-out',
         }}
-        className="relative rounded-2xl bg-white border border-[#DCEAE1] p-4 space-y-1 shadow-2xs select-none"
+        className="m3-list-row relative rounded-[20px] p-4 space-y-1 select-none"
       >
-        <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#183D2C]">
+        <div className="flex items-center justify-between gap-2 text-xs font-bold text-[var(--m3-primary)]">
           <span className="truncate">{notif.title}</span>
           <div className="flex items-center gap-2 shrink-0">
-            <span className="font-mono tabular-nums text-[#54685C]">
+            <span className="font-mono tabular-nums text-[var(--m3-text-muted)]">
               {notif.timestamp}
             </span>
             <button
               type="button"
               onClick={() => onDismiss(notif.id)}
-              className="flex h-6 w-6 items-center justify-center rounded-full text-[#54685C] hover:bg-[#FADAD8] hover:text-[#9E2A2B]"
+              className="flex h-6 w-6 items-center justify-center rounded-full text-[var(--m3-text-muted)] hover:bg-[#FADAD8] hover:text-[#9E2A2B] transition-colors"
               title="Ta bort notis"
               aria-label="Ta bort notis"
             >
@@ -269,7 +269,7 @@ const SwipeableNotifCard: React.FC<{
             </button>
           </div>
         </div>
-        <p className="text-xs text-[#2E4035]">{notif.body}</p>
+        <p className="text-xs text-[var(--m3-text)]">{notif.body}</p>
       </div>
     </div>
   );
@@ -3157,38 +3157,58 @@ export default function App() {
     >
       {/* Förslag 1: Klossbygget Splash Screen vid uppstart */}
       <SplashScreen />
-      {/* Sticky Top Bar */}
-      <header className="sticky top-0 left-0 right-0 z-40 w-full flex items-center justify-between gap-2 sm:gap-3 px-3.5 sm:px-6 md:px-8 pt-[max(calc(env(safe-area-inset-top,0px)+16px),calc(var(--android-status-bar-height,36px)+16px),52px)] sm:pt-[max(calc(env(safe-area-inset-top,0px)+20px),calc(var(--android-status-bar-height,36px)+20px),58px)] pb-3.5 bg-[#F6FBF7]/95 backdrop-blur-md border-b border-[#D8E6DD] shadow-xs">
+      {/* Sticky Top Bar (Material 3 Expressive + Fluent 2 Elevated Pill Islands) */}
+      <header className="sticky top-0 left-0 right-0 z-40 w-full flex items-center justify-between gap-2 sm:gap-3 px-3.5 sm:px-6 md:px-8 pt-[max(calc(env(safe-area-inset-top,0px)+16px),calc(var(--android-status-bar-height,36px)+16px),52px)] sm:pt-[max(calc(env(safe-area-inset-top,0px)+20px),calc(var(--android-status-bar-height,36px)+20px),58px)] pb-3.5 bg-[var(--m3-surface)]/92 backdrop-blur-md border-b border-[var(--m3-card-border)]">
         <a
           href="#hem"
           onClick={(e) => {
             e.preventDefault();
             setActiveTab('home');
           }}
-          className="flex items-center gap-2 text-lg sm:text-xl font-extrabold tracking-tight text-[#183D2C] whitespace-nowrap shrink-0"
+          className="m3-topbar-pill flex h-11 items-center gap-2.5 pl-3.5 pr-4.5 font-display text-[17px] sm:text-lg font-extrabold tracking-tight text-[var(--m3-primary)] whitespace-nowrap shrink-0"
         >
-          <img
-            src={`${import.meta.env.BASE_URL}icon.svg`}
-            alt="Hem"
-            className="h-8 w-8 rounded-xl shadow-xs shrink-0"
-          />
+          <span className="flex h-6 w-6 items-center justify-center shrink-0" aria-hidden="true">
+            <svg viewBox="0 0 28 28" className="h-6 w-6">
+              <path
+                d="M4.5 13.4 L14 5.4 L23.5 13.4"
+                fill="none"
+                stroke="var(--m3-primary)"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M7.2 12.2 V21.4 C7.2 22.3 7.9 23 8.8 23 H19.2 C20.1 23 20.8 22.3 20.8 21.4 V12.2 L14 6.5 Z"
+                fill="var(--m3-scallop-calendar)"
+                fillOpacity="0.28"
+              />
+              <rect
+                x="11.6"
+                y="15.2"
+                width="4.8"
+                height="7.8"
+                rx="2"
+                fill="var(--m3-primary)"
+              />
+            </svg>
+          </span>
           <span>Hem</span>
         </a>
 
-        <div className="relative flex items-center gap-2 shrink-0">
+        <div className="relative flex items-center gap-2.5 shrink-0">
           {/* Quick "Klar" button when actively editing Home layout */}
           {activeTab === 'home' && isEditingHomeLayout && (
             <button
               type="button"
               onClick={() => setIsEditingHomeLayout(false)}
-              className="flex h-10 items-center justify-center gap-1.5 rounded-full px-3.5 bg-[#0369A1] border border-[#0369A1] text-white text-xs font-extrabold shadow-xs transition-all shrink-0"
+              className="flex h-11 items-center justify-center gap-1.5 rounded-full px-4 bg-[var(--m3-primary)] text-white text-xs font-extrabold shadow-sm transition-all shrink-0"
             >
               <Check className="h-4 w-4 shrink-0" />
               <span>Klar</span>
             </button>
           )}
 
-          {/* 1. Notification Bell Button (Collapsible dropdown menu just like Meny) */}
+          {/* 1. Notification Bell Pill */}
           <button
             type="button"
             onClick={() => {
@@ -3203,28 +3223,29 @@ export default function App() {
               setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
               setShowNotifPanel((prev) => !prev);
             }}
-            className={`relative flex h-10 px-2.5 md:px-3.5 items-center justify-center gap-1.5 rounded-2xl md:rounded-full border transition-all shrink-0 ${
+            className={`relative flex h-11 px-3.5 items-center justify-center gap-1.5 rounded-full transition-all shrink-0 ${
               showNotifPanel
-                ? 'bg-[#92400E] border-[#92400E] text-white'
-                : 'bg-[#FEF3C7] border-[#FDE68A] text-[#92400E] hover:bg-[#FDE68A]/80'
+                ? 'bg-[var(--m3-primary)] text-white shadow-md border border-[var(--m3-primary)]'
+                : 'm3-topbar-pill text-[var(--m3-text)]'
             }`}
             aria-expanded={showNotifPanel}
             aria-label="Notiser"
             title="Öppna notismeny"
           >
-            <Bell
-              className={`h-4 w-4 shrink-0 ${
-                showNotifPanel ? 'text-[#FDE68A] fill-[#FDE68A]' : 'text-[#D97706] fill-[#FACC15]'
-              }`}
-            />
+            <span className="relative flex items-center justify-center">
+              <Bell className="h-[18px] w-[18px] shrink-0" strokeWidth={2.1} />
+              {unreadNotifCount === 0 && notifications.length > 0 && !showNotifPanel && (
+                <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-[var(--m3-secondary)] ring-2 ring-[var(--m3-card-bg)]" />
+              )}
+            </span>
             <span className="hidden md:inline text-xs font-extrabold">Notiser</span>
             <ChevronDown
-              className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${
+              className={`h-3.5 w-3.5 shrink-0 opacity-75 transition-transform duration-200 ${
                 showNotifPanel ? 'rotate-180' : ''
               }`}
             />
             {unreadNotifCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#9E2A2B] px-1 text-[10px] font-bold font-mono tabular-nums text-white shadow-2xs">
+              <span className="absolute -top-1 -right-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#B42318] px-1 text-[10px] font-bold font-mono tabular-nums text-white shadow-xs ring-2 ring-[var(--m3-surface)]">
                 {unreadNotifCount}
               </span>
             )}
@@ -3238,12 +3259,12 @@ export default function App() {
                 className="fixed inset-0 z-40"
                 aria-hidden="true"
               />
-              <div className="absolute right-0 top-[calc(100%+10px)] z-50 w-[min(92vw,360px)] sm:w-96 rounded-3xl bg-white border border-[#CDE0D4] p-3.5 shadow-xl flex flex-col max-h-[75vh]">
-                <div className="flex items-center justify-between pb-2.5 border-b border-[#E6F0EA] shrink-0">
+              <div className="absolute right-0 top-[calc(100%+10px)] z-50 w-[min(92vw,360px)] sm:w-96 rounded-[26px] bg-[var(--m3-card-bg)] border border-[var(--m3-card-border)] p-4 shadow-2xl flex flex-col max-h-[75vh]">
+                <div className="flex items-center justify-between pb-2.5 border-b border-[var(--m3-card-border)] shrink-0">
                   <div>
-                    <h3 className="text-sm font-extrabold text-[#141E18]">Notiser</h3>
-                    <p className="text-[11px] text-[#54685C]">
-                      Enhet: <span className="font-bold text-[#183D2C]">{getDeviceLabel()}</span>
+                    <h3 className="text-sm font-extrabold text-[var(--m3-text)]">Notiser</h3>
+                    <p className="text-[11px] text-[var(--m3-text-muted)]">
+                      Enhet: <span className="font-bold text-[var(--m3-primary)]">{getDeviceLabel()}</span>
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
@@ -3251,7 +3272,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={clearAllNotificationsEverywhere}
-                        className="rounded-xl bg-[#FADAD8]/60 hover:bg-[#FADAD8] px-2.5 py-1 text-[11px] font-extrabold text-[#9E2A2B] transition-colors"
+                        className="rounded-full bg-[#FADAD8]/70 hover:bg-[#FADAD8] px-3 py-1 text-[11px] font-extrabold text-[#9E2A2B] transition-colors"
                       >
                         Rensa alla
                       </button>
@@ -3259,7 +3280,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setShowNotifPanel(false)}
-                      className="flex h-7 w-7 items-center justify-center rounded-full text-[#38493F] hover:bg-[#E3EFE7]"
+                      className="flex h-7 w-7 items-center justify-center rounded-full text-[var(--m3-text-muted)] hover:bg-[var(--m3-container-soft)]"
                       aria-label="Stäng notismeny"
                     >
                       <X className="h-4 w-4" />
@@ -3268,8 +3289,8 @@ export default function App() {
                 </div>
 
                 {/* Quick Test Buttons inside Dropdown */}
-                <div className="mt-2.5 rounded-2xl bg-[#F6FBF7] border border-[#DCEAE1] p-2.5 space-y-1.5 shrink-0">
-                  <div className="text-[10px] font-bold text-[#54685C]">
+                <div className="mt-2.5 rounded-2xl bg-[var(--m3-list-row-bg)] border border-[var(--m3-list-row-border)] p-2.5 space-y-1.5 shrink-0">
+                  <div className="text-[10px] font-bold text-[var(--m3-text-muted)]">
                     Testa notiser på telefon & surfplatta:
                   </div>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -3283,7 +3304,7 @@ export default function App() {
                           'shopping'
                         );
                       }}
-                      className="min-h-[34px] rounded-xl bg-white hover:bg-[#E4F3EA] border border-[#CDE0D4] px-2.5 py-1 text-[11px] font-extrabold text-[#183D2C] transition-colors"
+                      className="min-h-[34px] rounded-full bg-[var(--m3-card-bg)] hover:bg-[var(--m3-cta-tonal-bg)] border border-[var(--m3-card-border)] px-2.5 py-1 text-[11px] font-extrabold text-[var(--m3-primary)] transition-colors"
                     >
                       Testa denna enhet
                     </button>
@@ -3296,7 +3317,7 @@ export default function App() {
                           'shopping'
                         );
                       }}
-                      className="min-h-[34px] rounded-xl bg-[#183D2C] hover:bg-[#21513B] px-2.5 py-1 text-[11px] font-extrabold text-white transition-colors"
+                      className="min-h-[34px] rounded-full bg-[var(--m3-primary)] hover:bg-[var(--m3-primary-hover)] px-2.5 py-1 text-[11px] font-extrabold text-white transition-colors"
                     >
                       Till andra enheter
                     </button>
@@ -3306,7 +3327,7 @@ export default function App() {
                 {/* Scrollable Notification List inside Dropdown */}
                 <div className="mt-2.5 flex-1 overflow-y-auto space-y-2 pr-0.5 max-h-[340px]">
                   {notifications.length === 0 ? (
-                    <div className="py-7 text-center text-xs font-semibold text-[#54685C]">
+                    <div className="py-7 text-center text-xs font-semibold text-[var(--m3-text-muted)]">
                       Inga nya notiser just nu.
                     </div>
                   ) : (
@@ -3323,7 +3344,7 @@ export default function App() {
             </>
           )}
 
-          {/* 2. Collapsible Dropdown Menu Trigger (Fällbar meny) */}
+          {/* 2. Collapsible Dropdown Menu Trigger Pill (Meny) */}
           <button
             type="button"
             onClick={() => {
@@ -3331,25 +3352,33 @@ export default function App() {
               setShowThemePanel(false);
               setShowHeaderMenu((prev) => !prev);
             }}
-            className={`relative flex h-10 items-center justify-center gap-2 rounded-2xl md:rounded-full border pl-1.5 pr-2.5 sm:pr-3 py-1 transition-all shadow-2xs shrink-0 ${
+            className={`relative flex h-11 items-center justify-center gap-2 rounded-full pl-1.5 pr-3.5 py-1 transition-all shrink-0 ${
               showHeaderMenu
-                ? 'bg-[#183D2C] border-[#183D2C] text-white'
-                : 'bg-[#D8F3E3] hover:bg-[#C2EBD3] border-[#9EE2B9] text-[#141E18]'
+                ? 'bg-[var(--m3-primary)] border border-[var(--m3-primary)] text-white shadow-md'
+                : 'm3-topbar-pill text-[var(--m3-text)]'
             }`}
             aria-expanded={showHeaderMenu}
             aria-label="Öppna meny"
             title="Öppna meny med funktioner och profil"
           >
-            <UserAvatarBubble
-              name={currentAccount.name}
-              avatarDataUrl={currentAccount.avatarDataUrl}
-              avatarColor={currentAccount.avatarColor}
-              sizeClass="h-7 w-7"
-              textClass="text-[11px]"
-            />
-            <span className="text-xs font-extrabold leading-tight">Meny</span>
+            <span className="relative shrink-0">
+              <UserAvatarBubble
+                name={currentAccount.name}
+                avatarDataUrl={currentAccount.avatarDataUrl}
+                avatarColor={currentAccount.avatarColor}
+                sizeClass="h-8 w-8"
+                textClass="text-[11px]"
+              />
+              {isOnline && (
+                <span
+                  className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#34A853] ring-2 ring-[var(--m3-card-bg)]"
+                  title="Online & synkad"
+                />
+              )}
+            </span>
+            <span className="text-[13px] font-extrabold leading-tight tracking-tight">Meny</span>
             <ChevronDown
-              className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+              className={`h-3.5 w-3.5 shrink-0 opacity-75 transition-transform duration-200 ${
                 showHeaderMenu ? 'rotate-180' : ''
               }`}
             />
@@ -3363,7 +3392,7 @@ export default function App() {
                 className="fixed inset-0 z-40"
                 aria-hidden="true"
               />
-              <div className="absolute right-0 top-[calc(100%+10px)] z-50 w-64 sm:w-72 rounded-[28px] bg-[#F6FBF7] border border-[#CDE0D4] p-2.5 shadow-2xl space-y-1.5">
+              <div className="m3-modal-panel absolute right-0 top-[calc(100%+10px)] z-50 w-64 sm:w-72 rounded-[26px] p-2.5 space-y-1.5">
                 {/* 1. Profil & delning */}
                 <button
                   type="button"
@@ -3371,9 +3400,14 @@ export default function App() {
                     setShowHeaderMenu(false);
                     setShowProfileMenu(true);
                   }}
-                  className="w-full rounded-[22px] bg-white hover:bg-[#E4F3EA] border border-[#DCEAE1] p-2.5 text-left flex items-center gap-3 transition-colors"
+                  className="m3-list-row w-full rounded-[20px] p-2.5 text-left flex items-center gap-3 transition-all hover:brightness-98"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#D8F3E3] border border-[#9EE2B9]">
+                  <div
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+                    style={{
+                      backgroundColor: 'var(--m3-cta-tonal-bg)',
+                    }}
+                  >
                     <UserAvatarBubble
                       name={currentAccount.name}
                       avatarDataUrl={currentAccount.avatarDataUrl}
@@ -3383,10 +3417,10 @@ export default function App() {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-extrabold text-[#141E18] truncate">
+                    <div className="font-display text-xs font-extrabold text-[var(--m3-text)] truncate">
                       {currentAccount.name.split(' ')[0]} · Profil & delning
                     </div>
-                    <div className="text-[11px] font-medium text-[#54685C] truncate">
+                    <div className="text-[11px] font-medium text-[var(--m3-text-muted)] truncate">
                       {activeSharedConnections.length > 0
                         ? `Delar med ${activeSharedConnections.length} kontakt${
                             activeSharedConnections.length > 1 ? 'er' : ''
@@ -3396,20 +3430,23 @@ export default function App() {
                   </div>
                 </button>
 
-                {/* 2. Skärmsläckare (Endast texten "Skärmsläckare") */}
+                {/* 2. Skärmsläckare */}
                 <button
                   type="button"
                   onClick={() => {
                     setShowHeaderMenu(false);
                     setShowScreensaver(true);
                   }}
-                  className="w-full rounded-[22px] bg-white hover:bg-[#E4F3EA] border border-[#DCEAE1] p-2.5 text-left flex items-center gap-3 transition-colors"
+                  className="m3-list-row w-full rounded-[20px] p-2.5 text-left flex items-center gap-3 transition-all hover:brightness-98"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E0E7FF] border border-[#C7D2FE] text-[#4338CA]">
+                  <span
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white"
+                    style={{ backgroundColor: 'var(--m3-scallop-calendar)' }}
+                  >
                     <Monitor className="h-4 w-4" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-extrabold text-[#141E18]">
+                    <div className="font-display text-xs font-extrabold text-[var(--m3-text)]">
                       Skärmsläckare
                     </div>
                   </div>
@@ -3422,16 +3459,19 @@ export default function App() {
                     setShowHeaderMenu(false);
                     setShowWidgetModal(true);
                   }}
-                  className="w-full rounded-[22px] bg-white hover:bg-[#E4F3EA] border border-[#DCEAE1] p-2.5 text-left flex items-center gap-3 transition-colors"
+                  className="m3-list-row w-full rounded-[20px] p-2.5 text-left flex items-center gap-3 transition-all hover:brightness-98"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F3E8FF] border border-[#DDD6FE] text-[#7C3AED]">
+                  <span
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white"
+                    style={{ backgroundColor: 'var(--m3-scallop-notes)' }}
+                  >
                     <Sparkles className="h-4 w-4" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-extrabold text-[#141E18]">
+                    <div className="font-display text-xs font-extrabold text-[var(--m3-text)]">
                       Widgets & Wear OS
                     </div>
-                    <div className="text-[11px] font-medium text-[#54685C]">
+                    <div className="text-[11px] font-medium text-[var(--m3-text-muted)]">
                       Hemwidgets & smartklocka
                     </div>
                   </div>
@@ -3444,16 +3484,19 @@ export default function App() {
                     setShowHeaderMenu(false);
                     setShowThemePanel(true);
                   }}
-                  className="w-full rounded-[22px] bg-white hover:bg-[#E4F3EA] border border-[#DCEAE1] p-2.5 text-left flex items-center gap-3 transition-colors"
+                  className="m3-list-row w-full rounded-[20px] p-2.5 text-left flex items-center gap-3 transition-all hover:brightness-98"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFE4E6] border border-[#FECDD3] text-[#E11D48]">
+                  <span
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white"
+                    style={{ backgroundColor: 'var(--m3-scallop-recipes)' }}
+                  >
                     <Palette className="h-4 w-4" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-extrabold text-[#141E18]">
+                    <div className="font-display text-xs font-extrabold text-[var(--m3-text)]">
                       Tema & färg
                     </div>
-                    <div className="text-[11px] font-medium text-[#54685C]">
+                    <div className="text-[11px] font-medium text-[var(--m3-text-muted)]">
                       Nyanserade M3 Expressive-teman
                     </div>
                   </div>
@@ -3471,9 +3514,12 @@ export default function App() {
                       setIsEditingHomeLayout((prev) => !prev);
                     }
                   }}
-                  className="w-full rounded-[22px] bg-white hover:bg-[#E4F3EA] border border-[#DCEAE1] p-2.5 text-left flex items-center gap-3 transition-colors"
+                  className="m3-list-row w-full rounded-[20px] p-2.5 text-left flex items-center gap-3 transition-all hover:brightness-98"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E0F2FE] border border-[#BAE6FD] text-[#0284C7]">
+                  <span
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white"
+                    style={{ backgroundColor: 'var(--m3-scallop-shopping)' }}
+                  >
                     {isEditingHomeLayout ? (
                       <Check className="h-4 w-4" />
                     ) : (
@@ -3481,12 +3527,12 @@ export default function App() {
                     )}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-extrabold text-[#141E18]">
+                    <div className="font-display text-xs font-extrabold text-[var(--m3-text)]">
                       {isEditingHomeLayout
                         ? 'Klar med startsidans layout'
                         : 'Ändra layout på startsidan'}
                     </div>
-                    <div className="text-[11px] font-medium text-[#54685C]">
+                    <div className="text-[11px] font-medium text-[var(--m3-text-muted)]">
                       Flytta & ändra storlek på kort
                     </div>
                   </div>
@@ -3579,12 +3625,12 @@ export default function App() {
             ),
             transition: toastSwipe.startX === null ? 'transform 0.2s ease, opacity 0.2s ease' : 'none',
           }}
-          className="fixed top-28 sm:top-20 left-4 right-4 sm:left-auto sm:right-5 z-50 sm:max-w-sm rounded-3xl bg-[#183D2C] text-white p-4 shadow-2xl border border-[#8CE6B4]/30 flex items-start justify-between gap-3 select-none cursor-grab active:cursor-grabbing touch-none"
+          className="m3-hero-surface fixed top-28 sm:top-20 left-4 right-4 sm:left-auto sm:right-5 z-50 sm:max-w-sm rounded-[24px] text-white p-4 shadow-2xl flex items-start justify-between gap-3 select-none cursor-grab active:cursor-grabbing touch-none"
         >
           <div className="min-w-0">
-            <div className="text-xs font-bold text-[#A6F2C6]">{toastBanner.title}</div>
+            <div className="font-display text-xs font-extrabold text-white">{toastBanner.title}</div>
             <div className="mt-0.5 text-xs text-white/90">{toastBanner.body}</div>
-            <div className="mt-1 text-[10px] text-[#A6F2C6]/70">
+            <div className="mt-1 text-[10px] text-white/70">
               Svep åt sidan eller uppåt för att ta bort
             </div>
           </div>
@@ -3595,7 +3641,7 @@ export default function App() {
               dismissNotificationEverywhere(toastBanner.id);
               setToastBanner(null);
             }}
-            className="text-white/70 hover:text-white p-1 shrink-0"
+            className="text-white/75 hover:text-white p-1 shrink-0"
             aria-label="Stäng notis"
           >
             <X className="h-4 w-4" />
@@ -3613,9 +3659,9 @@ export default function App() {
           }}
           className="fixed top-0 left-0 right-0 z-50 flex justify-center pointer-events-none transition-transform duration-100"
         >
-          <div className="flex items-center gap-2.5 rounded-full bg-[#183D2C] text-white px-5 py-3 text-xs sm:text-sm font-extrabold shadow-2xl ring-4 ring-[#A6F2C6]/70 border border-white/25">
+          <div className="m3-hero-surface flex items-center gap-2.5 rounded-full text-white px-5 py-3 text-xs sm:text-sm font-extrabold shadow-2xl ring-4 ring-white/35">
             <RefreshCw
-              className={`h-5 w-5 text-[#A6F2C6] ${
+              className={`h-5 w-5 text-white ${
                 isRefreshing || pullDistance >= PULL_TRIGGER_THRESHOLD ? 'animate-spin' : ''
               }`}
               style={
@@ -3639,24 +3685,28 @@ export default function App() {
       {showThemePanel && (
         <div
           onClick={() => setShowThemePanel(false)}
-          className="fixed inset-0 z-50 flex items-start justify-end bg-black/30 backdrop-blur-xs p-4 pt-28"
+          className="fixed inset-0 z-50 flex items-start justify-end bg-black/35 backdrop-blur-xs p-4 pt-28"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm rounded-3xl bg-[#F6FBF7] border border-[#CDE0D4] p-5 shadow-2xl space-y-4"
+            className="m3-modal-panel w-full max-w-sm rounded-[28px] p-5 space-y-4"
           >
-            <div className="flex items-center justify-between border-b border-[#DCEAE1] pb-3">
+            <div
+              className="flex items-center justify-between border-b pb-3"
+              style={{ borderColor: 'var(--m3-card-border)' }}
+            >
               <div>
-                <h3 className="text-base font-bold text-[#141E18]">
-                  Tema & Färg (Android 16 & 17 M3)
+                <h3 className="font-display text-base font-extrabold text-[var(--m3-text)]">
+                  Tema & Färg
                 </h3>
-                <p className="text-xs text-[#54685C]">
-                  Primärfärg + sekundära och tertiära accentfärger
+                <p className="text-xs text-[var(--m3-text-muted)]">
+                  Material 3 Expressive + varm Fluent-känsla
                 </p>
               </div>
               <button
                 onClick={() => setShowThemePanel(false)}
-                className="flex h-9 w-9 items-center justify-center rounded-full text-[#38493F] hover:bg-[#D8F3E3]"
+                className="m3-pill-secondary flex h-9 w-9 items-center justify-center rounded-full"
+                aria-label="Stäng"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -3669,17 +3719,25 @@ export default function App() {
                   <button
                     key={t.id}
                     onClick={() => setAppTheme(t.id)}
-                    className={`rounded-2xl border p-3 text-left transition-all flex items-center justify-between gap-2 ${
+                    className={`rounded-[20px] border p-3 text-left transition-all flex items-center justify-between gap-2 ${
                       isSelected
-                        ? 'border-[#183D2C] bg-white shadow-md ring-2 ring-[#183D2C]'
-                        : 'border-[#DCEAE1] bg-white/80 hover:bg-white'
+                        ? 'm3-tactile-card ring-2'
+                        : 'm3-list-row hover:brightness-98'
                     }`}
+                    style={
+                      isSelected
+                        ? {
+                            borderColor: 'var(--m3-primary)',
+                            boxShadow: '0 0 0 2px var(--m3-primary)',
+                          }
+                        : undefined
+                    }
                   >
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-[#141E18] truncate">
+                      <div className="font-display text-xs font-extrabold text-[var(--m3-text)] truncate">
                         {t.name}
                       </div>
-                      <div className="text-[10px] text-[#54685C] truncate">
+                      <div className="text-[10px] text-[var(--m3-text-muted)] truncate">
                         {t.subtitle}
                       </div>
                     </div>
@@ -3712,14 +3770,17 @@ export default function App() {
               })}
             </div>
 
-            <div className="pt-2 border-t border-[#DCEAE1]">
+            <div
+              className="pt-3 border-t"
+              style={{ borderColor: 'var(--m3-card-border)' }}
+            >
               <button
                 type="button"
                 onClick={() => {
                   setShowThemePanel(false);
                   setShowWidgetModal(true);
                 }}
-                className="w-full min-h-[42px] rounded-2xl bg-[#E4F3EA] hover:bg-[#D8F3E3] border border-[#CDE0D4] px-4 py-2.5 text-xs font-bold text-[#183D2C] flex items-center justify-center gap-2 transition-colors"
+                className="m3-tonal-pill-cta w-full min-h-[42px] rounded-full px-4 py-2.5 text-xs font-bold flex items-center justify-center gap-2"
               >
                 <LayoutGrid className="h-4 w-4 shrink-0" />
                 <span>Widgets för hemskärmen (Android & iOS)</span>
@@ -4866,8 +4927,8 @@ export default function App() {
       <div className="flex-1 w-full max-w-[1440px] mx-auto flex gap-0 md:gap-5 lg:gap-6 md:px-5 lg:px-6">
         {/* Material 3 Expressive Navigation Rail for 7-inch+ Screens (md:flex) */}
         <aside className="hidden md:flex flex-col w-52 lg:w-56 shrink-0 pt-6 pb-8 sticky top-[76px] h-[calc(100vh-76px)]">
-          <div className="rounded-[28px] bg-white border border-[#DCEAE1] p-3 shadow-xs space-y-1">
-            <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#54685C]">
+          <div className="m3-tactile-card p-3 space-y-1">
+            <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[var(--m3-text-muted)]">
               Navigering
             </div>
             {(
@@ -4913,10 +4974,10 @@ export default function App() {
                   key={nav.id}
                   type="button"
                   onClick={() => setActiveTab(nav.id)}
-                  className={`w-full min-h-[42px] rounded-2xl px-3 py-2 text-xs font-extrabold flex items-center justify-between transition-all ${
+                  className={`w-full min-h-[42px] rounded-full px-3.5 py-2 text-xs font-extrabold flex items-center justify-between transition-all ${
                     isActive
-                      ? 'bg-[#183D2C] text-[#A6F2C6] shadow-xs'
-                      : 'text-[#2E4035] hover:bg-[#E4F3EA]'
+                      ? 'bg-[var(--m3-primary)] text-white shadow-xs'
+                      : 'text-[var(--m3-text)] hover:bg-[var(--m3-cta-tonal-bg)]'
                   }`}
                   title={`${nav.label} (${nav.shortcut})`}
                 >
@@ -4928,8 +4989,8 @@ export default function App() {
                     <span
                       className={`rounded-full px-2 py-0.5 text-[10px] font-mono font-extrabold ${
                         isActive
-                          ? 'bg-[#A6F2C6] text-[#183D2C]'
-                          : 'bg-[#E4F3EA] text-[#183D2C]'
+                          ? 'bg-white/20 text-white'
+                          : 'bg-[var(--m3-cta-tonal-bg)] text-[var(--m3-primary)]'
                       }`}
                     >
                       {nav.badge}
@@ -4954,26 +5015,26 @@ export default function App() {
           }}
           className="flex-1 min-w-0 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-2 pt-5 sm:pt-8 pb-28"
         >
-        {/* Per-Page Sharing Status Strip (Shows whether current page is Shared or Private) */}
+        {/* Per-Page Sharing Status Strip */}
         {currentTabShareInfo && (
-          <div className="mb-4 flex items-center justify-between gap-2 rounded-2xl bg-white border border-[#DCEAE1] px-4 py-2.5 text-xs shadow-2xs">
+          <div className="m3-tactile-card mb-4 flex items-center justify-between gap-2 rounded-full px-4 py-2 text-xs">
             <div className="flex items-center gap-2 min-w-0">
               {currentTabShareInfo.sharedNames.length > 0 ? (
                 <>
-                  <Users className="h-3.5 w-3.5 text-[#183D2C] shrink-0" />
-                  <span className="text-[#141E18] truncate">
+                  <Users className="h-3.5 w-3.5 text-[var(--m3-primary)] shrink-0" />
+                  <span className="text-[var(--m3-text)] truncate">
                     <strong>{currentTabShareInfo.pageLabel}</strong> delas med:{' '}
-                    <span className="font-bold text-[#183D2C]">
+                    <span className="font-bold text-[var(--m3-primary)]">
                       {currentTabShareInfo.sharedNames.join(', ')}
                     </span>
                   </span>
                 </>
               ) : (
                 <>
-                  <Lock className="h-3.5 w-3.5 text-[#54685C] shrink-0" />
-                  <span className="text-[#54685C] truncate">
+                  <Lock className="h-3.5 w-3.5 text-[var(--m3-text-muted)] shrink-0" />
+                  <span className="text-[var(--m3-text-muted)] truncate">
                     <strong>{currentTabShareInfo.pageLabel}</strong> är{' '}
-                    <span className="font-bold text-[#141E18]">privat</span> för dig (delas ej)
+                    <span className="font-bold text-[var(--m3-text)]">privat</span> för dig (delas ej)
                   </span>
                 </>
               )}
@@ -4981,7 +5042,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowProfileMenu(true)}
-              className="text-xs font-extrabold text-[#183D2C] hover:underline shrink-0"
+              className="m3-tonal-pill-cta rounded-full px-3 py-1 text-[11px] font-bold shrink-0"
             >
               Ändra delning →
             </button>

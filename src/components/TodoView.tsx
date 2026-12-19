@@ -9,9 +9,11 @@ import {
   Clock,
   Edit3,
   X,
+  CheckSquare,
 } from 'lucide-react';
 import { TodoItem } from '../types';
 import { getTodayDateString } from '../data/initialData';
+import { ScallopedBadge } from './ExpressiveShapes';
 
 interface TodoViewProps {
   todos: TodoItem[];
@@ -119,14 +121,21 @@ export const TodoView: React.FC<TodoViewProps> = ({
   });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-3xl bg-white border border-[#D8E6DD] p-6">
-        <div>
-          <h1 className="text-2xl font-extrabold text-[#141E18]">Att göra & Påminnelser</h1>
-          <p className="mt-1 text-xs text-[#54685C]">
-            Delas med familj & vänner · Tidsinställda påminnelser med ljud- och systemnotiser
-          </p>
+      <div className="m3-tactile-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6">
+        <div className="flex items-center gap-3.5">
+          <ScallopedBadge color="var(--m3-scallop-todo)" size={48}>
+            <CheckSquare className="h-5 w-5 text-white stroke-[2.2]" />
+          </ScallopedBadge>
+          <div>
+            <h1 className="font-display text-xl sm:text-2xl font-extrabold text-[var(--m3-text)] tracking-tight">
+              Att göra & Påminnelser
+            </h1>
+            <p className="mt-0.5 text-xs font-medium text-[var(--m3-text-muted)]">
+              Delas med familj & vänner · Tidsinställda påminnelser med ljud- och systemnotiser
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -134,7 +143,7 @@ export const TodoView: React.FC<TodoViewProps> = ({
             <button
               onClick={onSyncGoogleTasks}
               disabled={isSyncing}
-              className="min-h-[44px] rounded-2xl border border-[#CDE0D4] px-4 py-2 text-xs font-semibold text-[#183D2C] hover:bg-[#E7F3EC] flex items-center gap-2 whitespace-nowrap"
+              className="m3-pill-secondary min-h-[42px] px-4 py-2 text-xs font-bold flex items-center gap-2 whitespace-nowrap"
             >
               <RefreshCw className={`h-4 w-4 ${isSyncing ? 'animate-spin' : ''}`} />
               Synka nu
@@ -142,9 +151,9 @@ export const TodoView: React.FC<TodoViewProps> = ({
           )}
           <button
             onClick={openNewModal}
-            className="min-h-[44px] rounded-2xl bg-[#183D2C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F291E] flex items-center gap-2 whitespace-nowrap"
+            className="m3-pill-primary min-h-[42px] px-5 py-2 text-xs font-bold flex items-center gap-2 whitespace-nowrap"
           >
-            <Plus className="h-4 w-4" />
+            <Plus className="h-4 w-4 stroke-[2.5]" />
             Ny uppgift
           </button>
         </div>
@@ -152,7 +161,7 @@ export const TodoView: React.FC<TodoViewProps> = ({
 
       {/* Filter Bar */}
       <div className="flex items-center justify-between gap-4 flex-wrap">
-        <div className="flex items-center gap-1 p-1 bg-[#EBF3EE] rounded-2xl">
+        <div className="m3-segmented-track flex items-center gap-1 overflow-x-auto max-w-full">
           {(
             [
               { id: 'all', label: `Alla (${todos.length})` },
@@ -164,10 +173,10 @@ export const TodoView: React.FC<TodoViewProps> = ({
             <button
               key={f.id}
               onClick={() => setFilter(f.id)}
-              className={`min-h-[38px] px-4 py-1.5 text-xs font-semibold rounded-xl transition-colors whitespace-nowrap ${
+              className={`min-h-[38px] px-4 py-1.5 text-xs font-bold rounded-full transition-all whitespace-nowrap ${
                 filter === f.id
-                  ? 'bg-[#183D2C] text-white shadow-xs'
-                  : 'text-[#38493F] hover:text-[#141E18]'
+                  ? 'm3-pill-primary'
+                  : 'text-[var(--m3-text-muted)] hover:text-[var(--m3-text)]'
               }`}
             >
               {f.label}
@@ -177,10 +186,12 @@ export const TodoView: React.FC<TodoViewProps> = ({
       </div>
 
       {/* Tasks List */}
-      <div className="rounded-3xl bg-white border border-[#D8E6DD] divide-y divide-[#EBF2EE]">
+      <div className="m3-tactile-card p-3 sm:p-4 space-y-2">
         {filteredTodos.length === 0 ? (
           <div className="p-10 text-center">
-            <p className="text-sm text-[#54685C]">Inga uppgifter matchar filtret.</p>
+            <p className="text-sm font-medium text-[var(--m3-text-muted)]">
+              Inga uppgifter matchar filtret.
+            </p>
           </div>
         ) : (
           filteredTodos.map((todo) => {
@@ -194,51 +205,65 @@ export const TodoView: React.FC<TodoViewProps> = ({
             return (
               <div
                 key={todo.id}
-                className="p-4 sm:p-5 flex items-center justify-between gap-4 hover:bg-[#F9FCFA] transition-colors"
+                className={`m3-list-row p-3.5 sm:p-4 flex items-center justify-between gap-3.5 ${
+                  todo.completed ? 'opacity-75' : ''
+                }`}
               >
                 <div className="flex items-start gap-3.5 min-w-0 flex-1">
                   <button
                     onClick={() => onToggleTodo(todo.id)}
-                    className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border transition-colors ${
+                    className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
                       todo.completed
-                        ? 'bg-[#183D2C] border-[#183D2C] text-white'
-                        : 'border-[#BDD3C5] text-transparent hover:border-[#183D2C]'
+                        ? 'm3-checkbox-box-checked'
+                        : 'm3-checkbox-box text-transparent'
                     }`}
                     aria-label="Växla klar-status"
                   >
-                    <Check className="h-5 w-5" />
+                    <Check className="h-5 w-5 stroke-[2.8]" />
                   </button>
 
                   <div className="min-w-0 flex-1">
                     <div
-                      className={`text-base font-bold ${
-                        todo.completed ? 'line-through text-[#6A7F72]' : 'text-[#141E18]'
+                      className={`text-sm sm:text-base font-bold ${
+                        todo.completed
+                          ? 'line-through text-[var(--m3-text-muted)]'
+                          : 'text-[var(--m3-text)]'
                       }`}
                     >
                       {todo.title}
                     </div>
                     {todo.notes && (
-                      <p className="mt-0.5 text-xs text-[#4E6357] line-clamp-2">{todo.notes}</p>
+                      <p className="mt-0.5 text-xs text-[var(--m3-text-muted)] line-clamp-2">
+                        {todo.notes}
+                      </p>
                     )}
-                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-[#54685C] font-mono tabular-nums">
-                      <span>{prioLabel}</span>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-[var(--m3-text-muted)] font-mono tabular-nums">
+                      <span
+                        className={`rounded-full px-2 py-0.5 font-sans text-[11px] font-bold ${
+                          todo.priority === 'high'
+                            ? 'bg-[#FCE4E2] text-[#9E2A2B]'
+                            : 'bg-[var(--m3-cta-tonal-bg)] text-[var(--m3-primary)]'
+                        }`}
+                      >
+                        {prioLabel}
+                      </span>
                       <span aria-hidden="true">·</span>
-                      <span>Datum {todo.dueDate}</span>
+                      <span>{todo.dueDate}</span>
                       <span aria-hidden="true">·</span>
-                      <span>{todo.category}</span>
+                      <span className="font-sans font-medium">{todo.category}</span>
                       {todo.reminderTime && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="inline-flex items-center gap-1 text-[#183D2C] font-semibold">
+                          <span className="inline-flex items-center gap-1 text-[var(--m3-primary)] font-semibold">
                             <Clock className="h-3 w-3" />
-                            Påminnelse kl {todo.reminderTime}
+                            kl {todo.reminderTime}
                           </span>
                         </>
                       )}
                       {todo.googleTaskId && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span>Google Tasks</span>
+                          <span className="font-sans">Google Tasks</span>
                         </>
                       )}
                     </div>
@@ -254,7 +279,7 @@ export const TodoView: React.FC<TodoViewProps> = ({
                           `Tidsinställd uppgift (${todo.reminderTime}) — ${todo.category}`
                         )
                       }
-                      className="flex h-10 w-10 items-center justify-center rounded-xl text-[#183D2C] hover:bg-[#E4F3EA]"
+                      className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--m3-primary)] hover:bg-[var(--m3-cta-tonal-bg)] transition-colors"
                       title="Testa påminnelsenotis nu"
                     >
                       <Bell className="h-4 w-4" />
@@ -262,10 +287,10 @@ export const TodoView: React.FC<TodoViewProps> = ({
                   )}
                   <button
                     onClick={() => onToggleFavorite(todo.id)}
-                    className={`flex h-10 w-10 items-center justify-center rounded-xl ${
+                    className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
                       todo.favorite
                         ? 'text-[#B86B11] bg-[#FDF1E1]'
-                        : 'text-[#6A7F72] hover:bg-[#EAF5EE]'
+                        : 'text-[var(--m3-text-muted)] hover:bg-[var(--m3-cta-tonal-bg)]'
                     }`}
                     title="Favoritmarkera till startsidan"
                   >
@@ -273,14 +298,14 @@ export const TodoView: React.FC<TodoViewProps> = ({
                   </button>
                   <button
                     onClick={() => openEditModal(todo)}
-                    className="flex h-10 w-10 items-center justify-center rounded-xl text-[#38493F] hover:bg-[#E4EFE8]"
+                    className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--m3-text-muted)] hover:text-[var(--m3-text)] hover:bg-[var(--m3-cta-tonal-bg)] transition-colors"
                     title="Redigera uppgift"
                   >
                     <Edit3 className="h-4 w-4" />
                   </button>
                   <button
                     onClick={() => onDeleteTodo(todo)}
-                    className="flex h-10 w-10 items-center justify-center rounded-xl text-[#9E2A2B] hover:bg-[#FADAD8]"
+                    className="flex h-9 w-9 items-center justify-center rounded-full text-[#9E2A2B] hover:bg-[#FCE4E2] transition-colors"
                     title="Ta bort uppgift"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -297,40 +322,49 @@ export const TodoView: React.FC<TodoViewProps> = ({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
           <form
             onSubmit={handleSave}
-            className="w-full max-w-lg rounded-3xl bg-[#F6FBF7] border border-[#CDE0D4] p-6 shadow-2xl space-y-4"
+            className="m3-modal-panel w-full max-w-lg p-6 space-y-4 max-h-[92vh] overflow-y-auto"
           >
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-bold text-[#141E18]">
-                {editingTodo ? 'Redigera uppgift' : 'Ny uppgift med påminnelse'}
-              </h3>
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <ScallopedBadge color="var(--m3-scallop-todo)" size={40}>
+                  <CheckSquare className="h-4 w-4 text-white" />
+                </ScallopedBadge>
+                <h3 className="font-display text-lg font-extrabold text-[var(--m3-text)]">
+                  {editingTodo ? 'Redigera uppgift' : 'Ny uppgift med påminnelse'}
+                </h3>
+              </div>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="flex h-10 w-10 items-center justify-center rounded-full text-[#38493F] hover:bg-[#E3EFE7]"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-[var(--m3-text-muted)] hover:bg-[var(--m3-cta-tonal-bg)] transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#2E4035] mb-1">Uppgift</label>
+              <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1.5">
+                Uppgift
+              </label>
               <input
                 type="text"
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Vad behöver göras?"
-                className="w-full min-h-[44px] rounded-2xl bg-white border border-[#CDE0D4] px-4 py-2 text-sm"
+                className="m3-input w-full min-h-[44px] px-4 py-2 text-sm"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-[#2E4035] mb-1">Prioritet</label>
+                <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1.5">
+                  Prioritet
+                </label>
                 <select
                   value={priority}
                   onChange={(e) => setPriority(e.target.value as 'high' | 'medium' | 'low')}
-                  className="w-full min-h-[44px] rounded-2xl bg-white border border-[#CDE0D4] px-3 py-2 text-sm"
+                  className="m3-input w-full min-h-[44px] px-3.5 py-2 text-sm"
                 >
                   <option value="high">Hög prioritet</option>
                   <option value="medium">Medelprioritet</option>
@@ -338,35 +372,38 @@ export const TodoView: React.FC<TodoViewProps> = ({
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#2E4035] mb-1">Kategori</label>
+                <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1.5">
+                  Kategori
+                </label>
                 <input
                   type="text"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                   placeholder="t.ex. Hem, Arbete, Ekonomi"
-                  className="w-full min-h-[44px] rounded-2xl bg-white border border-[#CDE0D4] px-3 py-2 text-sm"
+                  className="m3-input w-full min-h-[44px] px-3.5 py-2 text-sm"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-[#2E4035] mb-1">Datum</label>
+                <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1.5">
+                  Datum
+                </label>
                 <input
                   type="date"
                   required
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
-                  className="w-full min-h-[44px] rounded-2xl bg-white border border-[#CDE0D4] px-3 py-2 text-sm font-mono tabular-nums"
+                  className="m3-input w-full min-h-[44px] px-3.5 py-2 text-sm font-mono tabular-nums"
                 />
               </div>
               <div>
-                <label className="flex items-center gap-2 text-xs font-bold text-[#2E4035] mb-1 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-bold text-[var(--m3-text-muted)] mb-1.5 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={enableReminder}
                     onChange={(e) => setEnableReminder(e.target.checked)}
-                    className="h-4 w-4 accent-[#183D2C]"
                   />
                   Tidsinställd notis (klockslag)
                 </label>
@@ -375,28 +412,29 @@ export const TodoView: React.FC<TodoViewProps> = ({
                   disabled={!enableReminder}
                   value={reminderTime}
                   onChange={(e) => setReminderTime(e.target.value)}
-                  className="w-full min-h-[44px] rounded-2xl bg-white border border-[#CDE0D4] px-3 py-2 text-sm font-mono tabular-nums disabled:opacity-50"
+                  className="m3-input w-full min-h-[44px] px-3.5 py-2 text-sm font-mono tabular-nums disabled:opacity-50"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#2E4035] mb-1">Anteckning</label>
+              <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1.5">
+                Anteckning
+              </label>
               <textarea
                 rows={2}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Valfria detaljer..."
-                className="w-full rounded-2xl bg-white border border-[#CDE0D4] px-4 py-2 text-sm"
+                className="m3-input w-full px-4 py-2.5 text-sm"
               />
             </div>
 
-            <label className="flex items-center gap-2.5 text-sm font-medium text-[#141E18] cursor-pointer">
+            <label className="flex items-center gap-2.5 text-sm font-semibold text-[var(--m3-text)] cursor-pointer">
               <input
                 type="checkbox"
                 checked={favorite}
                 onChange={(e) => setFavorite(e.target.checked)}
-                className="h-4 w-4 accent-[#183D2C]"
               />
               Fäst som favorit på startsidan
             </label>
@@ -405,13 +443,13 @@ export const TodoView: React.FC<TodoViewProps> = ({
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="min-h-[44px] rounded-2xl px-5 py-2.5 text-xs font-semibold text-[#38493F] hover:bg-[#E4EFE8]"
+                className="m3-pill-secondary min-h-[44px] px-5 py-2.5 text-xs font-bold"
               >
                 Avbryt
               </button>
               <button
                 type="submit"
-                className="min-h-[44px] rounded-2xl bg-[#183D2C] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#0F291E]"
+                className="m3-pill-primary min-h-[44px] px-6 py-2.5 text-xs font-bold"
               >
                 {editingTodo ? 'Uppdatera' : 'Skapa uppgift'}
               </button>

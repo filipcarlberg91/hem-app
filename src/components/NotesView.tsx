@@ -12,8 +12,10 @@ import {
   RefreshCw,
   X,
   Check,
+  StickyNote,
 } from 'lucide-react';
 import { ChecklistItem, NoteItem } from '../types';
+import { ScallopedBadge } from './ExpressiveShapes';
 
 interface NotesViewProps {
   notes: NoteItem[];
@@ -29,12 +31,12 @@ interface NotesViewProps {
 }
 
 const TONE_STYLES: Record<NoteItem['colorTone'], { bg: string; border: string; label: string }> = {
-  sage: { bg: 'bg-[#E6F4EC]', border: 'border-[#C2DFCE]', label: 'Salviagrön' },
-  sand: { bg: 'bg-[#FDF1E1]', border: 'border-[#EBD5B7]', label: 'Varm sand' },
-  lavender: { bg: 'bg-[#EFEAFA]', border: 'border-[#D5C8F0]', label: 'Lavendel' },
-  clay: { bg: 'bg-[#FCE5E3]', border: 'border-[#EBC2BE]', label: 'Terrakotta' },
-  sky: { bg: 'bg-[#E2F2FA]', border: 'border-[#BDE0F2]', label: 'Havsbris' },
-  white: { bg: 'bg-white', border: 'border-[#D8E6DD]', label: 'Kritvit' },
+  sage: { bg: 'bg-[#E9F3EC]', border: 'border-[#CFE2D5]', label: 'Salviagrön' },
+  sand: { bg: 'bg-[#FBF1E4]', border: 'border-[#EAD6BC]', label: 'Varm sand' },
+  lavender: { bg: 'bg-[#F1ECFA]', border: 'border-[#DBD0F0]', label: 'Lavendel' },
+  clay: { bg: 'bg-[#FBE7E4]', border: 'border-[#EBC8C3]', label: 'Terrakotta' },
+  sky: { bg: 'bg-[#E5F2FA]', border: 'border-[#C5E0F0]', label: 'Havsbris' },
+  white: { bg: 'bg-[var(--m3-card-bg)]', border: 'border-[var(--m3-card-border)]', label: 'Kritvit' },
 };
 
 export const NotesView: React.FC<NotesViewProps> = ({
@@ -139,14 +141,21 @@ export const NotesView: React.FC<NotesViewProps> = ({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-3xl bg-white border border-[#D8E6DD] p-6">
-        <div>
-          <h1 className="text-2xl font-extrabold text-[#141E18]">Anteckningar</h1>
-          <p className="mt-1 text-xs text-[#54685C]">
-            Stöd för fetstil, kursiv text, punktlista, numrerad lista och interaktiv kryssboxlista · {keepSyncStatus}
-          </p>
+      <div className="m3-tactile-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6">
+        <div className="flex items-center gap-3.5">
+          <ScallopedBadge color="var(--m3-scallop-notes)" size={48}>
+            <StickyNote className="h-5 w-5 text-white stroke-[2.2]" />
+          </ScallopedBadge>
+          <div>
+            <h1 className="font-display text-xl sm:text-2xl font-extrabold text-[var(--m3-text)] tracking-tight">
+              Anteckningar
+            </h1>
+            <p className="mt-0.5 text-xs font-medium text-[var(--m3-text-muted)]">
+              Stöd för fetstil, kursiv text, punktlista, numrerad lista och kryssboxlista · {keepSyncStatus}
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -154,7 +163,7 @@ export const NotesView: React.FC<NotesViewProps> = ({
             <button
               onClick={onSyncKeep}
               disabled={isSyncing}
-              className="min-h-[44px] rounded-2xl border border-[#CDE0D4] px-4 py-2 text-xs font-semibold text-[#183D2C] hover:bg-[#E7F3EC] flex items-center gap-2 whitespace-nowrap"
+              className="m3-pill-secondary min-h-[42px] px-4 py-2 text-xs font-bold flex items-center gap-2 whitespace-nowrap"
             >
               <RefreshCw className={`h-4 w-4 ${isSyncing ? 'animate-spin' : ''}`} />
               Synka nu
@@ -162,9 +171,9 @@ export const NotesView: React.FC<NotesViewProps> = ({
           )}
           <button
             onClick={openCreateModal}
-            className="min-h-[44px] rounded-2xl bg-[#183D2C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F291E] flex items-center gap-2 whitespace-nowrap"
+            className="m3-pill-primary min-h-[42px] px-5 py-2 text-xs font-bold flex items-center gap-2 whitespace-nowrap"
           >
-            <Plus className="h-4 w-4" />
+            <Plus className="h-4 w-4 stroke-[2.5]" />
             Ny anteckning
           </button>
         </div>
@@ -178,18 +187,21 @@ export const NotesView: React.FC<NotesViewProps> = ({
           return (
             <div
               key={note.id}
-              className={`rounded-3xl border p-6 flex flex-col justify-between transition-transform ${tone.bg} ${tone.border}`}
+              style={{ boxShadow: 'var(--m3-card-shadow)' }}
+              className={`rounded-[26px] border p-5 sm:p-6 flex flex-col justify-between transition-all hover:-translate-y-0.5 ${tone.bg} ${tone.border}`}
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
-                  <h2 className="text-lg font-bold text-[#141E18]">{note.title}</h2>
+                  <h2 className="font-display text-lg font-extrabold text-[#1E1A17] leading-snug">
+                    {note.title}
+                  </h2>
                   <div className="flex items-center gap-1 shrink-0">
                     <button
                       onClick={() => onToggleFavorite(note.id)}
-                      className={`flex h-9 w-9 items-center justify-center rounded-xl ${
+                      className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
                         note.favorite
-                          ? 'text-[#B86B11] bg-white/70'
-                          : 'text-[#54685C] hover:bg-white/60'
+                          ? 'text-[#B86B11] bg-white/80 shadow-xs'
+                          : 'text-[#5A534C] hover:bg-white/60'
                       }`}
                       title="Favoritmarkera till startsidan"
                     >
@@ -197,14 +209,14 @@ export const NotesView: React.FC<NotesViewProps> = ({
                     </button>
                     <button
                       onClick={() => openEditModal(note)}
-                      className="flex h-9 w-9 items-center justify-center rounded-xl text-[#2E4035] hover:bg-white/60"
+                      className="flex h-9 w-9 items-center justify-center rounded-full text-[#3D3631] hover:bg-white/60 transition-colors"
                       title="Redigera anteckning"
                     >
                       <Edit3 className="h-4 w-4" />
                     </button>
                     <button
                       onClick={() => onDeleteNote(note)}
-                      className="flex h-9 w-9 items-center justify-center rounded-xl text-[#9E2A2B] hover:bg-white/60"
+                      className="flex h-9 w-9 items-center justify-center rounded-full text-[#9E2A2B] hover:bg-white/70 transition-colors"
                       title="Ta bort anteckning"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -215,7 +227,7 @@ export const NotesView: React.FC<NotesViewProps> = ({
                 {/* Rich HTML Text Content */}
                 {note.contentHtml && (
                   <div
-                    className="mt-3 text-sm text-[#233229] leading-relaxed max-h-[320px] overflow-y-auto pr-1 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 space-y-1.5"
+                    className="mt-3 text-sm text-[#2E2723] leading-relaxed max-h-[320px] overflow-y-auto pr-1 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 space-y-1.5"
                     dangerouslySetInnerHTML={{ __html: note.contentHtml }}
                   />
                 )}
@@ -228,22 +240,22 @@ export const NotesView: React.FC<NotesViewProps> = ({
                         key={item.id}
                         type="button"
                         onClick={() => onToggleChecklistItem(note.id, item.id)}
-                        className="w-full flex items-center gap-2.5 text-left text-sm py-1 hover:opacity-80"
+                        className="w-full flex items-center gap-2.5 text-left text-sm py-1 hover:opacity-85 transition-opacity"
                       >
                         <span
-                          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
+                          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[7px] ${
                             item.checked
-                              ? 'bg-[#183D2C] border-[#183D2C] text-white'
-                              : 'bg-white/80 border-[#4E6357]'
+                              ? 'm3-checkbox-box-checked'
+                              : 'm3-checkbox-box'
                           }`}
                         >
-                          {item.checked && <Check className="h-3.5 w-3.5" />}
+                          {item.checked && <Check className="h-3.5 w-3.5 stroke-[2.8]" />}
                         </span>
                         <span
                           className={
                             item.checked
-                              ? 'line-through text-[#54685C]'
-                              : 'font-medium text-[#141E18]'
+                              ? 'line-through text-[#6A615A]'
+                              : 'font-medium text-[#1E1A17]'
                           }
                         >
                           {item.text}
@@ -254,8 +266,8 @@ export const NotesView: React.FC<NotesViewProps> = ({
                 )}
               </div>
 
-              <div className="mt-5 pt-3 border-t border-black/8 flex items-center justify-between text-xs text-[#4E6357] font-mono tabular-nums">
-                <span>{tone.label}</span>
+              <div className="mt-5 pt-3 border-t border-black/8 flex items-center justify-between text-xs text-[#5A534C] font-mono tabular-nums">
+                <span className="font-sans font-semibold">{tone.label}</span>
                 <span>
                   {new Date(note.updatedAt).toLocaleDateString('sv-SE', {
                     day: 'numeric',
@@ -273,73 +285,80 @@ export const NotesView: React.FC<NotesViewProps> = ({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-3 sm:p-4">
           <form
             onSubmit={handleSave}
-            className="w-full max-w-2xl rounded-3xl bg-[#F6FBF7] border border-[#CDE0D4] p-5 sm:p-7 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto"
+            className="m3-modal-panel w-full max-w-2xl p-5 sm:p-7 space-y-4 max-h-[92vh] overflow-y-auto"
           >
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-bold text-[#141E18]">
-                {editingNote ? 'Redigera anteckning' : 'Ny anteckning'}
-              </h3>
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <ScallopedBadge color="var(--m3-scallop-notes)" size={40}>
+                  <StickyNote className="h-4 w-4 text-white" />
+                </ScallopedBadge>
+                <h3 className="font-display text-lg font-extrabold text-[var(--m3-text)]">
+                  {editingNote ? 'Redigera anteckning' : 'Ny anteckning'}
+                </h3>
+              </div>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="flex h-10 w-10 items-center justify-center rounded-full text-[#38493F] hover:bg-[#E3EFE7]"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-[var(--m3-text-muted)] hover:bg-[var(--m3-cta-tonal-bg)] transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#2E4035] mb-1">Rubrik</label>
+              <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1.5">
+                Rubrik
+              </label>
               <input
                 type="text"
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Rubrik på anteckningen..."
-                className="w-full min-h-[44px] rounded-2xl bg-white border border-[#CDE0D4] px-4 py-2 text-sm font-bold"
+                className="m3-input w-full min-h-[44px] px-4 py-2 text-sm font-bold"
               />
             </div>
 
-            {/* Formatting Toolbar: Bold, Italic, Bullet list, Numbered list, Checklist */}
+            {/* Formatting Toolbar */}
             <div>
-              <label className="block text-xs font-bold text-[#2E4035] mb-1.5">
+              <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-1.5">
                 Textformatering & listverktyg
               </label>
-              <div className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-[#E4F3EA] p-1.5 border border-[#CDE0D4]">
+              <div className="m3-segmented-track flex flex-wrap items-center gap-1 p-1.5 rounded-[22px]">
                 <button
                   type="button"
                   onClick={() => applyFormatCommand('bold')}
-                  className="min-h-[38px] rounded-xl px-3 py-1.5 text-xs font-bold text-[#183D2C] hover:bg-white flex items-center gap-1.5"
+                  className="min-h-[36px] rounded-full px-3.5 py-1.5 text-xs font-bold text-[var(--m3-primary)] hover:bg-[var(--m3-card-bg)] flex items-center gap-1.5 transition-colors"
                   title="Fet text"
                 >
-                  <Bold className="h-4 w-4" />
+                  <Bold className="h-3.5 w-3.5" />
                   <span>Fet</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => applyFormatCommand('italic')}
-                  className="min-h-[38px] rounded-xl px-3 py-1.5 text-xs font-bold text-[#183D2C] hover:bg-white flex items-center gap-1.5"
+                  className="min-h-[36px] rounded-full px-3.5 py-1.5 text-xs font-bold text-[var(--m3-primary)] hover:bg-[var(--m3-card-bg)] flex items-center gap-1.5 transition-colors"
                   title="Kursiv text"
                 >
-                  <Italic className="h-4 w-4" />
+                  <Italic className="h-3.5 w-3.5" />
                   <span>Kursiv</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => applyFormatCommand('insertUnorderedList')}
-                  className="min-h-[38px] rounded-xl px-3 py-1.5 text-xs font-bold text-[#183D2C] hover:bg-white flex items-center gap-1.5"
+                  className="min-h-[36px] rounded-full px-3.5 py-1.5 text-xs font-bold text-[var(--m3-primary)] hover:bg-[var(--m3-card-bg)] flex items-center gap-1.5 transition-colors"
                   title="Punktlista"
                 >
-                  <List className="h-4 w-4" />
+                  <List className="h-3.5 w-3.5" />
                   <span>Punktlista</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => applyFormatCommand('insertOrderedList')}
-                  className="min-h-[38px] rounded-xl px-3 py-1.5 text-xs font-bold text-[#183D2C] hover:bg-white flex items-center gap-1.5"
+                  className="min-h-[36px] rounded-full px-3.5 py-1.5 text-xs font-bold text-[var(--m3-primary)] hover:bg-[var(--m3-card-bg)] flex items-center gap-1.5 transition-colors"
                   title="Numrerad lista"
                 >
-                  <ListOrdered className="h-4 w-4" />
+                  <ListOrdered className="h-3.5 w-3.5" />
                   <span>Numrerad</span>
                 </button>
                 <button
@@ -347,14 +366,14 @@ export const NotesView: React.FC<NotesViewProps> = ({
                   onClick={() =>
                     setListMode((prev) => (prev === 'checklist' ? 'none' : 'checklist'))
                   }
-                  className={`min-h-[38px] rounded-xl px-3 py-1.5 text-xs font-bold flex items-center gap-1.5 ${
+                  className={`min-h-[36px] rounded-full px-3.5 py-1.5 text-xs font-bold flex items-center gap-1.5 transition-all ${
                     listMode === 'checklist'
-                      ? 'bg-[#183D2C] text-white'
-                      : 'text-[#183D2C] hover:bg-white'
+                      ? 'm3-pill-primary'
+                      : 'text-[var(--m3-primary)] hover:bg-[var(--m3-card-bg)]'
                   }`}
                   title="Kryssboxlista"
                 >
-                  <CheckSquare className="h-4 w-4" />
+                  <CheckSquare className="h-3.5 w-3.5" />
                   <span>Kryssboxlista</span>
                 </button>
               </div>
@@ -364,13 +383,13 @@ export const NotesView: React.FC<NotesViewProps> = ({
                 ref={editorRef}
                 contentEditable
                 suppressContentEditableWarning
-                className="mt-2 min-h-[280px] sm:min-h-[340px] max-h-[55vh] overflow-y-auto w-full rounded-2xl bg-white border border-[#CDE0D4] p-4 sm:p-5 text-base text-[#141E18] leading-relaxed focus:outline-none focus:border-[#183D2C] focus:ring-2 focus:ring-[#183D2C]/15 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5"
+                className="m3-input mt-2.5 min-h-[240px] sm:min-h-[300px] max-h-[55vh] overflow-y-auto w-full p-4 sm:p-5 text-base leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5"
               />
             </div>
 
             {/* Interactive Checklist Builder */}
-            <div className="rounded-2xl bg-white border border-[#DCEAE1] p-4 space-y-3">
-              <div className="text-xs font-bold text-[#183D2C]">
+            <div className="m3-tactile-card p-4 space-y-3">
+              <div className="text-xs font-bold text-[var(--m3-primary)]">
                 Kryssboxlista ({checklistItems.length} rader)
               </div>
               <div className="flex items-center gap-2">
@@ -385,12 +404,12 @@ export const NotesView: React.FC<NotesViewProps> = ({
                     }
                   }}
                   placeholder="Lägg till kryssbox-rad..."
-                  className="flex-1 min-h-[40px] rounded-xl bg-[#F6FBF7] border border-[#CDE0D4] px-3 py-1.5 text-sm"
+                  className="m3-input flex-1 min-h-[40px] px-3.5 py-1.5 text-sm"
                 />
                 <button
                   type="button"
                   onClick={handleAddChecklistItem}
-                  className="min-h-[40px] rounded-xl bg-[#183D2C] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#0F291E]"
+                  className="m3-pill-primary min-h-[40px] px-4 py-1.5 text-xs font-bold shrink-0"
                 >
                   Lägg till rad
                 </button>
@@ -399,8 +418,11 @@ export const NotesView: React.FC<NotesViewProps> = ({
               {checklistItems.length > 0 && (
                 <div className="space-y-1.5 pt-1">
                   {checklistItems.map((item) => (
-                    <div key={item.id} className="flex items-center justify-between gap-2 text-sm">
-                      <label className="flex items-center gap-2 cursor-pointer">
+                    <div
+                      key={item.id}
+                      className="m3-list-row flex items-center justify-between gap-2 px-3 py-2 text-sm"
+                    >
+                      <label className="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
                         <input
                           type="checkbox"
                           checked={item.checked}
@@ -411,9 +433,14 @@ export const NotesView: React.FC<NotesViewProps> = ({
                               )
                             )
                           }
-                          className="h-4 w-4 accent-[#183D2C]"
                         />
-                        <span className={item.checked ? 'line-through text-[#6A7F72]' : ''}>
+                        <span
+                          className={
+                            item.checked
+                              ? 'line-through text-[var(--m3-text-muted)]'
+                              : 'text-[var(--m3-text)]'
+                          }
+                        >
                           {item.text}
                         </span>
                       </label>
@@ -422,7 +449,7 @@ export const NotesView: React.FC<NotesViewProps> = ({
                         onClick={() =>
                           setChecklistItems((prev) => prev.filter((i) => i.id !== item.id))
                         }
-                        className="text-xs text-[#9E2A2B] hover:underline"
+                        className="rounded-full px-2.5 py-1 text-xs font-bold text-[#9E2A2B] hover:bg-[#FCE4E2] transition-colors"
                       >
                         Ta bort
                       </button>
@@ -434,8 +461,8 @@ export const NotesView: React.FC<NotesViewProps> = ({
 
             {/* Color Tone Selector */}
             <div>
-              <label className="block text-xs font-bold text-[#2E4035] mb-1.5">
-                Färgton (Material 3 Expressive)
+              <label className="block text-xs font-bold text-[var(--m3-text-muted)] mb-2">
+                Färgton
               </label>
               <div className="flex flex-wrap items-center gap-2">
                 {(Object.keys(TONE_STYLES) as NoteItem['colorTone'][]).map((toneKey) => (
@@ -443,10 +470,12 @@ export const NotesView: React.FC<NotesViewProps> = ({
                     key={toneKey}
                     type="button"
                     onClick={() => setColorTone(toneKey)}
-                    className={`min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold border ${
+                    className={`min-h-[38px] rounded-full px-4 py-1.5 text-xs font-bold border text-[#1E1A17] transition-all ${
                       TONE_STYLES[toneKey].bg
                     } ${TONE_STYLES[toneKey].border} ${
-                      colorTone === toneKey ? 'ring-2 ring-[#183D2C]' : ''
+                      colorTone === toneKey
+                        ? 'ring-2 ring-[var(--m3-primary)] ring-offset-2 ring-offset-[var(--m3-surface)]'
+                        : 'opacity-85 hover:opacity-100'
                     }`}
                   >
                     {TONE_STYLES[toneKey].label}
@@ -455,12 +484,11 @@ export const NotesView: React.FC<NotesViewProps> = ({
               </div>
             </div>
 
-            <label className="flex items-center gap-2.5 text-sm font-medium text-[#141E18] cursor-pointer">
+            <label className="flex items-center gap-2.5 text-sm font-semibold text-[var(--m3-text)] cursor-pointer">
               <input
                 type="checkbox"
                 checked={favorite}
                 onChange={(e) => setFavorite(e.target.checked)}
-                className="h-4 w-4 accent-[#183D2C]"
               />
               Fäst som favorit på startsidan
             </label>
@@ -469,13 +497,13 @@ export const NotesView: React.FC<NotesViewProps> = ({
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="min-h-[44px] rounded-2xl px-5 py-2.5 text-xs font-semibold text-[#38493F] hover:bg-[#E4EFE8]"
+                className="m3-pill-secondary min-h-[44px] px-5 py-2.5 text-xs font-bold"
               >
                 Avbryt
               </button>
               <button
                 type="submit"
-                className="min-h-[44px] rounded-2xl bg-[#183D2C] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#0F291E]"
+                className="m3-pill-primary min-h-[44px] px-6 py-2.5 text-xs font-bold"
               >
                 Spara anteckning
               </button>

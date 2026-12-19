@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Calculator, X, Delete, Check, RotateCcw } from 'lucide-react';
+import { ScallopedBadge } from './ExpressiveShapes';
 
 interface CalculatorDrawerProps {
   open: boolean;
@@ -70,36 +71,53 @@ export const CalculatorDrawer: React.FC<CalculatorDrawerProps> = ({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-end bg-black/40 backdrop-blur-xs p-0 sm:p-6">
-      <div className="w-full sm:w-96 rounded-t-3xl sm:rounded-3xl bg-[#F6FBF7] border border-[#CDE0D4] p-6 shadow-2xl">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-end bg-black/45 backdrop-blur-xs p-0 sm:p-6"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="m3-modal-panel w-full sm:w-96 rounded-t-[28px] sm:rounded-[28px] p-6"
+      >
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#D8F3E3] text-[#183D2C]">
-              <Calculator className="h-5 w-5" />
-            </div>
+          <div className="flex items-center gap-3">
+            <ScallopedBadge color="var(--m3-scallop-budget)" size={44}>
+              <Calculator className="h-5 w-5 text-white" />
+            </ScallopedBadge>
             <div>
-              <h3 className="text-base font-bold text-[#141E18]">Snabbkalkylator</h3>
-              <p className="text-xs text-[#54685C]">Material 3 Expressive</p>
+              <h3 className="font-display text-base font-extrabold text-[var(--m3-text)]">
+                Snabbkalkylator
+              </h3>
+              <p className="text-xs text-[var(--m3-text-muted)]">Räkna ut belopp direkt</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="flex h-11 w-11 items-center justify-center rounded-full text-[#38493F] hover:bg-[#E3EFE7] transition-colors"
+            className="m3-pill-secondary flex h-10 w-10 items-center justify-center rounded-full"
             aria-label="Stäng kalkylator"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4.5 w-4.5" />
           </button>
         </div>
 
         {/* Display */}
-        <div className="mt-4 rounded-3xl bg-[#E7F3EC] p-4 text-right">
-          <div className="text-xs text-[#4E6357] font-mono tabular-nums truncate min-h-[18px]">
+        <div
+          className="mt-4 rounded-[22px] p-4 text-right border"
+          style={{
+            backgroundColor: 'var(--m3-surface-soft)',
+            borderColor: 'var(--m3-card-border)',
+          }}
+        >
+          <div className="text-xs text-[var(--m3-text-muted)] font-mono tabular-nums truncate min-h-[18px]">
             {history[0] ? `${history[0].expr} = ${history[0].result}` : 'Redo att räkna'}
           </div>
-          <div className="mt-1 text-2xl font-bold text-[#10281C] font-mono tabular-nums break-all">
+          <div className="mt-1 font-display text-2xl font-extrabold text-[var(--m3-text)] font-mono tabular-nums break-all">
             {expression}
           </div>
-          <div className="mt-1 text-sm font-medium text-[#21513B] font-mono tabular-nums">
+          <div
+            className="mt-1 text-sm font-bold font-mono tabular-nums"
+            style={{ color: 'var(--m3-primary)' }}
+          >
             {liveResult !== null ? `= ${liveResult.toLocaleString('sv-SE')} kr` : ''}
           </div>
         </div>
@@ -115,14 +133,14 @@ export const CalculatorDrawer: React.FC<CalculatorDrawerProps> = ({
               <button
                 key={k}
                 onClick={() => handlePress(k)}
-                className={`min-h-[52px] rounded-2xl text-base font-bold font-mono tabular-nums flex items-center justify-center active:scale-95 transition-transform ${
+                className={`min-h-[52px] rounded-full text-base font-bold font-mono tabular-nums flex items-center justify-center active:scale-95 transition-all ${
                   isEquals
-                    ? 'bg-[#183D2C] text-white hover:bg-[#112C20]'
+                    ? 'm3-pill-primary'
                     : isClear
-                    ? 'bg-[#FADAD8] text-[#9E2A2B] hover:bg-[#F5C5C2]'
+                    ? 'm3-pill-danger-tonal'
                     : isOperator
-                    ? 'bg-[#D8F3E3] text-[#183D2C] hover:bg-[#C3EBD4]'
-                    : 'bg-white text-[#141E18] border border-[#DCEAE1] hover:bg-[#EEF6F1]'
+                    ? 'm3-tonal-pill-cta'
+                    : 'm3-pill-secondary'
                 }`}
               >
                 {k === 'DEL' ? <Delete className="h-5 w-5" /> : k}
@@ -132,14 +150,14 @@ export const CalculatorDrawer: React.FC<CalculatorDrawerProps> = ({
         </div>
 
         {/* Use amount in budget */}
-        <div className="mt-4 flex items-center gap-2">
+        <div className="mt-5 flex items-center gap-2">
           {onUseAmount && liveResult !== null && liveResult > 0 && (
             <button
               onClick={() => {
                 onUseAmount(Math.abs(liveResult));
                 onClose();
               }}
-              className="flex-1 min-h-[44px] rounded-2xl bg-[#183D2C] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0F291E] flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+              className="m3-pill-primary flex-1 min-h-[44px] rounded-full px-4 py-2.5 text-xs font-bold flex items-center justify-center gap-2 whitespace-nowrap"
             >
               <Check className="h-4 w-4" />
               Använd {Math.abs(liveResult).toLocaleString('sv-SE')} kr i budget
@@ -148,10 +166,10 @@ export const CalculatorDrawer: React.FC<CalculatorDrawerProps> = ({
           {history.length > 0 && (
             <button
               onClick={() => setHistory([])}
-              className="min-h-[44px] rounded-2xl border border-[#CDE0D4] px-3.5 py-2.5 text-xs font-medium text-[#38493F] hover:bg-[#E7F3EC] flex items-center gap-1.5 whitespace-nowrap"
+              className="m3-pill-secondary min-h-[44px] rounded-full px-4 py-2.5 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              Rensa historik
+              Rensa
             </button>
           )}
         </div>
